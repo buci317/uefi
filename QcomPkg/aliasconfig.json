@@ -1,0 +1,74 @@
+{
+  # Build 855 LA, Release and Debug
+  "855la" : ["--variant", "LA", "-t", "SDM855Pkg,QcomToolsPkg,QcomTestPkg"],
+  
+  # Build 855 WP, Release and  debug
+  "855wp" : ["--variant", "WP", "-t", "SDM855Pkg,QcomToolsPkg,QcomTestPkg"],
+  
+  # Build 855 LA, Debug
+  "855ladbg" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg,QcomTestPkg"],
+  
+  # Build 855 WP, Debug
+  "855wpdbg" : ["--variant", "WP", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg,QcomTestPkg"],
+  
+  # Build 855 LA, Release
+  "855larel" : ["--variant", "LA", "-r", "RELEASE", "-t", "SDM855Pkg,QcomToolsPkg,QcomTestPkg"],
+
+  # Build 855 LA, Debug, UEFI only
+  "855lacoredbg" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg", "-C", "XBL_CORE"],
+
+  # Build 855 WP, Debug, UEFI only
+  "855wpcoredbg" : ["--variant", "WP", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg", "-C", "XBL_CORE"],
+
+  # Build 855 AU, Debug
+  "855audbg" : ["--variant", "AU", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg,QcomTestPkg"],
+
+  # Build 855 LA, Debug, Loader only
+  "855ld" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM855Pkg", "-C", "XBL_LOADER"],
+
+  # Development build for testing
+  "dev" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg", "-C", "XBL_CORE"],
+  
+  # Development build for testing
+  "abl" : ["--variant", "LA", "-r", "DEBUG", "-t", "QcomModulePkg"],
+  
+  # Development build clean
+  "devclean" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM855Pkg,QcomToolsPkg", "-C", "XBL_CORE", "--build_flags", "cleanall"],
+
+  #Test Pkg
+  "tests" : ["--variant", "LA", "-r", "DEBUG", "-t", "QcomToolsPkg,QcomTestPkg"],
+
+  #SOC tests
+  "soctests" : ["--variant", "LA", "-r", "DEBUG", "-t", "QcomToolsPkg,QcomSocPlatTestPkg"],
+
+  #Tools Pkg
+  "tools" : ["--variant", "LA", "-r", "DEBUG", "-t", "QcomToolsPkg"],
+
+
+  # Build 1000 LA
+  "1000la" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM1000Pkg,QcomToolsPkg"],
+
+  # Build 1000 WP
+  "1000wp" : ["--variant", "WP", "-r", "DEBUG", "-t", "SDM1000Pkg,QcomToolsPkg"],
+
+  # Build 1000 LA, Debug
+  "1000ladbg" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM1000Pkg,QcomToolsPkg,QcomTestPkg"],
+
+  # Build 1000 WP, Debug
+  "1000wpdbg" : ["--variant", "WP", "-r", "DEBUG", "-t", "SDM1000Pkg,QcomToolsPkg,QcomTestPkg"],
+
+  # Build 1000 LA, Release
+  "1000larel" : ["--variant", "LA", "-r", "RELEASE", "-t", "SDM1000Pkg,QcomToolsPkg,QcomTestPkg"],
+
+  # Build 1000 WP, Release
+  "1000wprel" : ["--variant", "WP", "-r", "RELEASE", "-t", "SDM1000Pkg,QcomToolsPkg,QcomTestPkg"],
+
+  # Build 1000 LA, Debug, UEFI only
+  "1000lacoredbg" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM1000Pkg,QcomToolsPkg", "-C", "XBL_CORE"],
+
+  # Build 1000 WP, Debug, UEFI only
+  "1000wpcoredbg" : ["--variant", "WP", "-r", "DEBUG", "-t", "SDM1000Pkg,QcomToolsPkg", "-C", "XBL_CORE"],
+
+  # Build 1000 LA, Debug, Loader only
+  "1000ld" : ["--variant", "LA", "-r", "DEBUG", "-t", "SDM1000Pkg", "-C", "XBL_LOADER"]
+}

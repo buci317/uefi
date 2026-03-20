@@ -1,0 +1,10 @@
+<config>
+  <image_tree>
+    <name>BOOT.XF.4.1</name>
+    <build_id>BOOT.XF.4.1-00392-KAMORTALAZ-1</build_id>
+    <branch_point_revision/>
+    <revision>00392</revision>
+    <spin>1</spin>
+    <client>KAMORTALAZ</client>
+  </image_tree>
+</config>

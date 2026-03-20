@@ -1,0 +1,405 @@
+{
+  "Components" :[
+                 {   # reference sample, propagate to other components
+                   "Name" : "XBL_Loader" ,
+                   "Process" : [
+								 {
+                                   "ToolChain" : "dll_path" ,
+								   "Params" : ["-t","$BUILDROOT/QcomPkg/Library/DllPathSaveLib","-d", "boot_images/Build/KamortaPro$VAR/Dll/$REL/XBLLoader.dll","-m","XBLLoader"]
+                                 },
+                                 {
+                                   "ToolChain" : "CLANG40" ,
+                                   "AArch" : "AARCH64" ,
+                                   "Params" : ["build","-p","QcomPkg/SocPkg/KamortaProPkg/Common/Loader.dsc","-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_Loader.log","-w","-a","AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 },
+								 {
+                                   "ToolChain" : "Lib_Size_check",
+                                   "Params" : ["-m","$BUILDROOT/Build/KamortaPro$VAR/Loader/$REL_$COMPILER/$AARCH/QcomPkg/XBLLoader/XBLLoader/DEBUG/XBLLoader_mapit_bootimem_ocimem.txt","-c","$BUILDROOT/QcomPkg/SocPkg/KamortaPkg/libssizecfg.json"]
+                                 }
+                               ]
+                 } ,
+                 {   # reference sample, propagate to other components
+                   "Name" : "XBL_Ramdump" ,
+                   "Process" : [  
+				                 {
+                                   "ToolChain" : "dll_path" ,
+								   "Params" : ["-t","$BUILDROOT/QcomPkg/Library/DllPathSaveLib","-d", "boot_images/Build/KamortaPro$VAR/Dll/$REL/XBLRamDump.dll","-m","XBLRamDump"]
+                                 },
+                                 {
+                                   "ToolChain" : "CLANG40" ,
+                                   "AArch" : "AARCH64" ,
+                                   "Params" : ["build","-p","QcomPkg/SocPkg/KamortaProPkg/Common/Ramdump.dsc","-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_Ramdump.log","-w","-a","AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 }
+                               ]
+                 } ,
+
+                 {
+                   "Name" : "DevPrg_lite" ,
+                   "Process" :[ 
+				                {
+                                   "ToolChain" : "dll_path" ,
+								   "Params" : ["-t","$BUILDROOT/QcomPkg/Library/DllPathSaveLib","-d", "boot_images/Build/KamortaPro$VAR/Dll/$REL/DevPrgL.dll","-m","DevPrgL"]
+                                },
+                                {
+                                  "ToolChain" : "CLANG40" ,
+                                  "AArch" : "AARCH64" ,
+                                  "Params" : ["build","-p", "QcomPkg/SocPkg/KamortaProPkg/Common/DevprogL.dsc", "-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_DevprogL.log","-w","-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                }
+                              ]
+                 } ,
+
+                 {
+                   "Name" : "DevPrg_ddr" ,
+                   "Process" : [ 
+				                 {
+                                   "ToolChain" : "dll_path" ,
+								   "Params" : ["-t","$BUILDROOT/QcomPkg/Library/DllPathSaveLib","-d", "boot_images/Build/KamortaPro$VAR/Dll/$REL/DevPrgD.dll","-m","DevPrgD"]
+                                 },
+                                 {
+                                    "ToolChain" : "CLANG40" ,
+                                    "AArch" : "AARCH64" ,
+                                    "Params" : ["build","-p", "QcomPkg/SocPkg/KamortaProPkg/Common/DevprogD.dsc","-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_DevprogD.log","-w", "-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 }
+                               ]
+                 } ,
+
+                 {
+                   "Name" : "XBL_Core" ,
+                   "Process" : [
+                                 {
+                                    "ToolChain" : "CLANG40" ,
+                                    "AArch" : "AARCH64" ,
+                                    "Params" : ["build","-p", "QcomPkg/SocPkg/KamortaProPkg/$VAR/Core.dsc", "-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_Core.log","-w","-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 },
+                                 {
+                                    "ToolChain" : "Pack" ,
+                                    "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/FVMAIN_COMPACT.Fv", "$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/uefi.elf", "0x5FC00000","elf", "64"]
+                                 }
+                               ]
+                 } ,
+                 
+                 {
+                   "Name" : "DDI" ,
+                   "Process" : [  
+				                 {
+                                   "ToolChain" : "dll_path" ,
+								   "Params" : ["-t","$BUILDROOT/QcomPkg/Library/DllPathSaveLib","-d", "boot_images/Build/KamortaPro$VAR/Dll/$REL/DDITarget.dll","-m","DDITarget"]
+                                 },
+                                 {
+                                   "ToolChain" : "CLANG40" ,
+                                   "AArch" : "AARCH64" ,
+                                   "Params" : ["build","-p", "QcomPkg/SocPkg/KamortaProPkg/$VAR/DDI.dsc", "-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_DDI.log","-w","-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 }
+                               ]
+                 },
+                 {
+                   "Name" : "Pmic" ,
+                   "Process" : [
+                                 {
+                                   "ToolChain" : "CLANG40" ,
+                                   "AArch" : "AARCH64" ,
+                                   "Params" : ["build", "-p", "QcomPkg/SocPkg/KamortaProPkg/Common/Pmic.dsc", "-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_Pmic.log","-w","-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 }
+                               ]
+                 },
+                 {
+                   "Name" : "JtagProgrammer" ,
+                   "Process" : [
+                                 {
+                                   "ToolChain" : "CLANG40" ,
+                                   "AArch" : "AARCH64" ,
+                                   "Params" : ["build","-p", "QcomPkg/SocPkg/KamortaProPkg/Common/JtagProgrammer.dsc", "-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_JtagProgrammer.log","-w","-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 }
+                               ]
+                 },
+                 {
+                   "Name" : "LoaderTest" ,
+                   "Process" : [
+                                 {
+                                   "ToolChain" : "CLANG40" ,
+                                   "AArch" : "AARCH64" ,
+                                   "Params" : ["build","-p", "QcomPkg/SocPkg/KamortaProPkg/Common/LoaderTest.dsc", "-j", "QcomPkg/SocPkg/KamortaProPkg/$VAR/build_LoaderTest.log","-w","-a", "AARCH64","-b","$REL","-D","PRODMODE=$PRODMODE", "-D", "VAR=$VAR"]
+                                 }
+                               ]
+                 }
+                ] ,
+   "CreateImages" : [
+                       
+                      {
+                        "Name" : "XBL" ,    # Just cosmetic, readable field for reference, ignored by tool/script
+                        "Process" : [
+                                      {
+                                        "ToolChain" : "Merge" ,
+                                        "SecImage" : "$BUILDROOT/QcomPkg/SocPkg/KamortaPkg/Library/XBL_SEC/xbl_sec.mbn",
+                                        "Components" : ["XBL_Loader", "XBL_Core", "XBL_Ramdump"],
+                                        "Params" : ["-f","$FIRSTDLL", "-s", "$SECONDDLL", "-x","$XBLSEC", "-a", "64", "-b", "64", "-d", "64", "-o", "$BUILDROOT/Build/KamortaPro$VAR/Loader/$REL_$COMPILER/$AARCH/xbl.elf"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                        "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/Loader/$REL_$COMPILER/$AARCH/xbl.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"]
+                                      },
+                                      {
+                                        "ToolChain" : "Sign" ,
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign"],
+                                        "Params" : ["-t","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL",
+                                                    "-i", "$BUILDROOT/Build/KamortaPro$VAR/Loader/$REL_$COMPILER/$AARCH/xbl.elf", 
+                                                    "-g", "sbl1",
+                                                    "--config","$BUILDROOT/QcomPkg/Tools/sectools/config/integration/secimagev3.xml" ,
+                                                    "--hash_table_algo", "sha384",
+                                                    "--soc_hw_version","0x90020100",
+                                                    "--soc_vers","0x9002"]
+                                      }, 
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Params" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign/default/sbl1/xbl.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"]
+                                      },
+									  { 
+										"ToolChain" : "Copy",
+										"Createfolders" : ["$BUILDROOT/Build/KamortaPro$VAR/Dll","$BUILDROOT/Build/KamortaPro$VAR/Dll/$REL"],
+										"Params" : ["$BUILDROOT/Build/KamortaPro$VAR/Loader/$REL_$COMPILER/$AARCH/QcomPkg/XBLLoader/XBLLoader/DEBUG/XBLLoader.dll","$BUILDROOT/Build/KamortaPro$VAR/Dll/$REL/XBLLoader.dll"]
+									  },
+									  { 
+										"ToolChain" : "Copy",
+										"Params" : ["$BUILDROOT/Build/KamortaPro$VAR/RamDump/$REL_$COMPILER/$AARCH/QcomPkg/SocPkg/Library/XBLRamDumpLib/XBLRamDumpLib/DEBUG/XBLRamDump.dll","$BUILDROOT/Build/KamortaPro$VAR/Dll/$REL/XBLRamDump.dll"]
+									  }
+                                    ]
+                      } ,
+                      {
+                        "Name" : "UEFI" ,
+                        "Process" : [
+                                       {
+                                         "ToolChain" : "Copy",
+                                         "Components" : ["XBL_Core"],
+                                         "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                         "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/uefi.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"]
+                                         
+                                       },
+                                       {
+                                         "ToolChain" : "Sign",
+                                         "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign"],
+                                         "Params" : ["-t","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL",
+                                                     "-i", "$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/uefi.elf", 
+                                                     "-g", "uefi",
+                                                     "--config","$BUILDROOT/QcomPkg/Tools/sectools/config/integration/secimagev3.xml" ,
+                                                     "--hash_table_algo", "sha384",
+                                                     "--soc_hw_version","0x90020100",
+                                                     "--soc_vers","0x9002"]
+                                       },
+                                       {
+                                         "ToolChain" : "Copy",
+                                         "Params" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign/default/uefi/uefi.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"]
+                                       }
+                                    ]
+                      },
+                                
+                      {
+                        "Name" : "DevPrg_ddr" ,
+                        "Process" : [
+                                      {
+                                        "ToolChain" : "Elf_to_Bin",
+                                        "Components" : ["Pmic"],
+                                        "Createfolders" : ["$BUILDROOT/Build/KamortaPro$VAR/xblconfig"],
+                                        "Params" : ["-O", "binary","$BUILDROOT/Build/KamortaPro$VAR/Pmic/$REL_$COMPILER/$AARCH/$TARGETROOT/Library/PmicLib/loader/Pmic/DEBUG/Pmic.dll", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/Pmic.bin"]
+                                      },
+                                      {
+                                        "ToolChain" : "GenXBLConfig",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"],
+                                        "Params" : ["-i", "$BUILDROOT/$TARGETROOT/$VAR/create_xbl_config.json", "-b", "$BUILDROOT", "--sectools_directory", "$BUILDROOT/QcomPkg/Tools/sectools", "--tools_path", "$BUILDROOT/QcomPkg/Tools/XBLConfig", "-f", "ELF", "--output-file", "$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/xbl_config", "--autogen_directory", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig", "--elf-address", "0x0C2C9000", "--sign-xml-vers","/config/integration/secimagev3.xml"]
+                                      },                        
+                                      {
+                                        "ToolChain" : "Merge",
+                                        "SecImage" : "QcomPkg/SocPkg/KamortaPkg/Library/XBL_SEC/xbl_sec.mbn",
+                                        "Components" : ["DevPrg_ddr"],
+                                        "Params" : ["-f","$FIRSTDLL", "-s", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/auto_gen/elf_files/create_cli/xbl_config.elf", "-x","$XBLSEC", "-a", "64", "-b", "64", "-d", "64", "-o", "$BUILDROOT/Build/KamortaPro$VAR/DevprogD/$REL_$COMPILER/$AARCH/prog_firehose_ddr.elf"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                        "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/DevprogD/$REL_$COMPILER/$AARCH/prog_firehose_ddr.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"]
+                                      },
+                                      {
+                                        "ToolChain" : "Sign" ,
+                                        "Params" : ["-t","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL",
+                                                    "-i", "$BUILDROOT/Build/KamortaPro$VAR/DevprogD/$REL_$COMPILER/$AARCH/prog_firehose_ddr.elf",
+                                                    "-g", "ENPRG",
+                                                    "--config","$BUILDROOT/QcomPkg/Tools/sectools/config/integration/secimagev3.xml" ,
+                                                    "--hash_table_algo", "sha384",
+                                                    "--soc_hw_version","0x90020100",
+                                                    "--soc_vers","0x9002"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Params" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign/default/ENPRG/prog_firehose_ddr.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"]
+                                      },
+									  { 
+										"ToolChain" : "Copy",
+										"Params" : ["$BUILDROOT/Build/KamortaPro$VAR/DevprogD/$REL_$COMPILER/$AARCH/QcomPkg/XBLLoader/DevPrgD/DEBUG/DevPrgD.dll","$BUILDROOT/Build/KamortaPro$VAR/Dll/$REL/DevPrgD.dll"]
+							          }
+                                    ]
+                      },
+                      
+					  {
+						"Name" : "DDI" ,	# Just cosmetic, readable field for reference, ignored by tool/script		
+                        "Process" : [
+                                      {
+                                        "ToolChain" : "Elf_to_Bin",
+                                        "Components" : ["Pmic"],
+                                        "Createfolders" : ["$BUILDROOT/Build/KamortaPro$VAR/xblconfig"],
+                                        "Params" : ["-O", "binary","$BUILDROOT/Build/KamortaPro$VAR/Pmic/$REL_$COMPILER/$AARCH/$TARGETROOT/Library/PmicLib/loader/Pmic/DEBUG/Pmic.dll", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/Pmic.bin"]
+                                      },
+                                      {
+                                        "ToolChain" : "GenXBLConfig",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"],
+                                        "Params" : ["-i", "$BUILDROOT/$TARGETROOT/$VAR/create_xbl_config.json", "-b", "$BUILDROOT", "--sectools_directory", "$BUILDROOT/QcomPkg/Tools/sectools", "--tools_path", "$BUILDROOT/QcomPkg/Tools/XBLConfig", "-f", "ELF", "--output-file", "$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/xbl_config", "--autogen_directory", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig", "--elf-address", "0x0C2C9000", "--sign-xml-vers", "/config/integration/secimagev3.xml"]
+                                      },                        
+                                      {
+                                        "ToolChain" : "Merge",
+                                        "SecImage" : "QcomPkg/SocPkg/KamortaPkg/Library/XBL_SEC/xbl_sec.mbn",
+                                        "Components" : ["DDI"],
+                                        "Params" : ["-f","$FIRSTDLL", "-s", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/auto_gen/elf_files/create_cli/xbl_config.elf", "-x","$XBLSEC", "-a", "64", "-b", "64", "-d", "64", "-o", "$BUILDROOT/Build/KamortaPro$VAR/DDI/$REL_$COMPILER/$AARCH/ddi.elf"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                        "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/DDI/$REL_$COMPILER/$AARCH/ddi.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"]
+                                      },
+                                      {
+                                        "ToolChain" : "Sign" ,
+                                        "Params" : ["-t","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL",
+                                                    "-i", "$BUILDROOT/Build/KamortaPro$VAR/DDI/$REL_$COMPILER/$AARCH/ddi.elf",
+                                                    "-g", "ENPRG",
+                                                    "--config","$BUILDROOT/QcomPkg/Tools/sectools/config/integration/secimagev3.xml" ,
+                                                    "--hash_table_algo", "sha384",
+                                                    "--soc_hw_version","0x90020100",
+                                                    "--soc_vers","0x9002"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Params" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign/default/ENPRG/ddi.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"]
+                                      },
+									  { 
+										"ToolChain" : "Copy",
+										"Params" : ["$BUILDROOT/Build/KamortaPro$VAR/DDI/$REL_$COMPILER/$AARCH/QcomPkg/XBLLoader/DDI/DEBUG/DDITarget.dll","$BUILDROOT/Build/KamortaPro$VAR/Dll/$REL/DDITarget.dll"]
+									  }
+                                    ]
+                      }, 
+                      {
+                        "Name" : "DevPrg_lite" ,
+                        "Process" : [
+                                      {
+                                        "ToolChain" : "Elf_to_Bin",
+                                        "Components" : ["Pmic"],
+                                        "Createfolders" : ["$BUILDROOT/Build/KamortaPro$VAR/xblconfig"],
+                                        "Params" : ["-O", "binary","$BUILDROOT/Build/KamortaPro$VAR/Pmic/$REL_$COMPILER/$AARCH/$TARGETROOT/Library/PmicLib/loader/Pmic/DEBUG/Pmic.dll", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/Pmic.bin"]
+                                      },
+                                      {
+                                        "ToolChain" : "GenXBLConfig",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"],
+                                        "Params" : ["-i", "$BUILDROOT/$TARGETROOT/$VAR/create_xbl_config.json", "-b", "$BUILDROOT", "--sectools_directory", "$BUILDROOT/QcomPkg/Tools/sectools", "--tools_path", "$BUILDROOT/QcomPkg/Tools/XBLConfig", "-f", "ELF", "--output-file", "$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/xbl_config", "--autogen_directory", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig", "--elf-address", "0x0C2C9000", "--sign-xml-vers", "/config/integration/secimagev3.xml"]
+                                      },                          
+                                      {
+                                        "ToolChain" : "Merge",
+                                        "SecImage" : "QcomPkg/SocPkg/KamortaPkg/Library/XBL_SEC/xbl_sec.mbn",
+                                        "Components" : ["DevPrg_lite"],
+                                        "Params" : ["-f","$FIRSTDLL", "-s", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/auto_gen/elf_files/create_cli/xbl_config.elf", "-x","$XBLSEC", "-a", "64", "-b", "64", "-d", "64", "-o", "$BUILDROOT/Build/KamortaPro$VAR/DevprogL/$REL_$COMPILER/$AARCH/prog_firehose_lite.elf"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                        "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/DevprogL/$REL_$COMPILER/$AARCH/prog_firehose_lite.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"]
+                                      },
+                                      {
+                                        "ToolChain" : "Sign" ,
+                                        "Params" : ["-t","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL",
+                                                    "-i", "$BUILDROOT/Build/KamortaPro$VAR/DevprogL/$REL_$COMPILER/$AARCH/prog_firehose_lite.elf", 
+                                                    "-g", "ENPRG",
+                                                    "--config","$BUILDROOT/QcomPkg/Tools/sectools/config/integration/secimagev3.xml" ,
+                                                    "--hash_table_algo", "sha384",
+                                                    "--soc_hw_version","0x90020100",
+                                                    "--soc_vers","0x9002"]
+                                      },
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Params" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign/default/ENPRG/prog_firehose_lite.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"]
+                                      },
+									  { 
+										"ToolChain" : "Copy",
+										"Params" : ["$BUILDROOT/Build/KamortaPro$VAR/DevprogL/$REL_$COMPILER/$AARCH/QcomPkg/XBLLoader/DevPrgL/DEBUG/DevPrgL.dll","$BUILDROOT/Build/KamortaPro$VAR/Dll/$REL/DevPrgL.dll"]
+									  }
+                                    ]
+                      },
+                      {
+                        "Name" : "JtagProgrammer" ,
+                        "Process" : [
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Components" : ["JtagProgrammer"],
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                        "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/JtagProgrammer/$REL_$COMPILER/$AARCH/QcomPkg/Library/JtagProgrammerLib/JtagProgrammer/DEBUG/JtagProgrammer.dll","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned/JtagProgrammer.elf"]
+                                      }, 
+                                      {
+                                        "ToolChain" : "Copy",
+                                        "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/JtagProgrammer/$REL_$COMPILER/$AARCH/QcomPkg/Library/JtagProgrammerLib/JtagProgrammer/DEBUG/JtagProgrammer.dll","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/JtagProgrammer.elf"]
+                                      } 
+                                    ]
+                      },
+                      {
+                        "Name" : "xbl_config" ,
+                        "Process" : [
+                                      {
+                                        "ToolChain" : "Elf_to_Bin",
+                                        "Components" : ["Pmic"],
+                                        "Createfolders" : ["$BUILDROOT/Build/KamortaPro$VAR/xblconfig"],
+                                        "Params" : ["-O", "binary","$BUILDROOT/Build/KamortaPro$VAR/Pmic/$REL_$COMPILER/$AARCH/$TARGETROOT/Library/PmicLib/loader/Pmic/DEBUG/Pmic.dll", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig/Pmic.bin"]
+                                      },
+                                      {
+                                        "ToolChain" : "GenXBLConfig",
+                                        "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"],
+                                        "Params" : ["-i", "$BUILDROOT/$TARGETROOT/$VAR/create_xbl_config.json",
+                                                    "-b", "$BUILDROOT",
+                                                    "--sectools_directory", "$BUILDROOT/QcomPkg/Tools/sectools",
+                                                    "--tools_path", "$BUILDROOT/QcomPkg/Tools/XBLConfig",
+                                                    "-f", "ELF",
+                                                    "--output-file", "$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/xbl_config", 
+                                                    "--autogen_directory", "$BUILDROOT/Build/KamortaPro$VAR/xblconfig", 
+                                                    "--elf-address", "0x0C2C9000", 
+                                                    "--soc-hw-version","0x90020100",
+                                                    "--soc-vers","0x9002",
+													"--sign-xml-vers", "/config/integration/secimagev3.xml"]                                                    
+                                      }
+                                    ]
+                      },
+                      {
+                        "Name" : "ImageFv" ,
+                        "Process" : [
+                                       {
+                                          "ToolChain" : "Pack" ,
+                                          "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/IMAGEFV_COMPACT.Fv", "$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/imagefv.elf", "0x0","elf", "32"]
+                                       },
+                                       {
+                                         "ToolChain" : "Copy",
+                                         "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"],
+                                         "Params" : ["$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/imagefv.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/unsigned"]
+                                         
+                                       },
+                                       {
+                                         "ToolChain" : "Sign",
+                                         "Createfolders" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign"],
+                                         "Params" : ["-t","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL",
+                                                     "-i", "$BUILDROOT/Build/KamortaPro$VAR/Core/$REL_$COMPILER/FV/imagefv.elf", 
+                                                     "-g", "uefifv",
+                                                     "--config","$BUILDROOT/QcomPkg/Tools/sectools/config/integration/secimagev3.xml",
+                                                     "--hash_table_algo", "sha384",
+                                                     "--soc_hw_version","0x90020100",
+                                                     "--soc_vers","0x9002"]
+                                       },
+                                       {
+                                         "ToolChain" : "Copy",
+                                         "Params" : ["$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL/sign/default/uefifv/imagefv.elf","$BUILDROOT/$TARGETROOT/Bin/$VAR/$REL"]
+                                       }
+                                    ]
+                      }                      
+          ]
+          
+ }

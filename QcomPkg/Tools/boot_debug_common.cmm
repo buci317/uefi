@@ -1,0 +1,983 @@
+;****************************************************************************
+;**         boot_debug_common.cmm
+;**
+;** This script performs setup for debugging SBL on secboot 3.0 Architecture.
+;**
+;** Copyright (c) 2013-2020 Qualcomm Technologies, Inc.  All Rights Reserved.
+;**
+;****************************************************************************
+;**
+;**                        EDIT HISTORY FOR MODULE
+;**
+;**
+;** when         who     what, where, why
+;** --------   ---     ------------------------------------------------------
+;** 12/14/2020 rakhi    Updated Sbl_crash_dump load option
+;** 04/10/2020 rakhi    Added option to load symbols from elf file
+;** 02/18/19   c_vkuppa Added option to load sbl crash dumps
+;** 01/24/19   aus     Updated to pick correct path for RamDump image
+;** 05/02/18   yps     Fix boot log collection issue
+;** 11/03/17   yps     Update CLANG40 supporting
+;** 08/15/17   yps     Fix boot log collection issue
+;** 05/01/17   ds      qsee_with_test.elf path update
+;** 04/12/17   kpa     update BootLogStart subroutine
+;** 04/12/17   kpa     update xblloader dll location
+;** 04/06/16   kpa     Update for sdm845
+;** 05/31/16   digant  cmm timeout updates
+;** 04/06/16   kpa     Update for 8998
+;** 08/18/15   elt     Added option to run through XBL with async. UART
+;** 06/24/15   as      Separate out boot timing numbers..
+;** 05/26/15   as      Add support for mode switch.
+;** 05/15/15   kpa     Increase wait time to consider ddr training time increase
+;** 05/14/15   kpa     Update SBL1Start and GoTillXblEnd api’s
+;** 04/21/15   as      Add support for build suffix.
+;** 04/21/15   ck      Modified for TZ with test
+;** 04/20/15   tw      Added option 5 to trigger into ddr test framework
+;** 04/10/15   ck      Updated default to look for dll and elf files
+;** 04/09/15   ck      Removed qfprom test intercom calls
+;** 03/04/15   kpa     Increase wait time before dumping logs to text files.
+;** 02/17/15   kpa     Updated for HoneyBadger family
+;** 03/25/14   ck      Updated for Bear family
+;** 10/31/13   jz      Updated to support command line usage, cleaned up
+;** 10/16/13   jz      Added option to enter download mode to facilitate RAM dump debug/test
+;** 08/07/13   jz      Ported from target's boot_debug to make it common
+
+;****************************************************************************
+
+;This .cmm script acts as a main routine for setting up boot debug.
+
+;****************************************************************************
+;  CMM script variables
+;****************************************************************************
+local &ELFfilename          ; Return value of GetELFfile function                  
+local &sbl1elf              ; SBL1 ELF file name
+local &qseeelf              ; QSEE ELF file name
+local &xblramdumpelf        ; XBL Ram Dump ELF file name
+local &BootBuildPath        ; location of non-HLOS build path
+local &crm_BootBuildPath    ; crm path 
+local &BuildOutDir          ; location of Build objects
+local &logging_path         ; location to save the boot log
+local &script_path          ; location of this debug script
+local &build_pkg            ; Build Id of binaries/ elf's being used
+local &build_image          ; Build Suffix of the target
+local &mode_switch          ; Aarch32 -> Aarch64 mode switch
+local &GetObjRetryFlag  
+local &set_target_specific_data  ; Script path to define all global variables
+local &remote          ; calling intercomm
+local &Choice  ; get user preferences.
+local &temp_path ;path to temp folder
+local &entry_point          ; Move to entry point of Loader or Ramdump
+global &target_script_path;  Path to target's tools folder
+local &simulator_debug     ; Flag for simulator debug option
+
+;System variables
+local &SystemUp
+local &SystemDown
+
+;Time Variables
+local &time_pbl
+
+
+
+;============================================================================
+; Get the arguments passed to boot debug script.
+;============================================================================
+ENTRY &build_pkg &build_image &mode_switch  
+
+;============================================================================
+; Set up the display window
+;============================================================================
+gosub CleanUpExit
+winclear
+area.RESET 
+gosub SetupMainWindow
+
+
+if "&platform"=="RUMI"
+(
+  print "Please enter chipset under debug: "
+  print " 1: Kamorta"
+  print " 2: Agatti"
+  print " 3: Mannar"
+  print
+  print "Please make a choice: "
+  enter &build_target
+)
+
+
+;============================================================================
+; Set up paths
+;============================================================================
+  &script_path=os.pwd()
+  ;Derive build path relative to script path
+  cd ../..
+  &BootBuildPath=os.pwd()
+  cd ..
+  &crm_BootBuildPath= os.pwd()
+  if "&crm_build_path"==""  
+  (
+	&crm_build_path="&crm_BootBuildPath"
+  )
+  else
+  (
+    &BootBuildPath="&crm_build_path"+"/boot_images" 
+	&script_path="&BootBuildPath"+"/QcomPkg/Tools"
+  )
+  cd &script_path
+  ; Determine the object files path. Populate &BuildOutDir
+  &GetObjRetryFlag="N"
+  if "&build_target"!=""
+  (
+  	&target_script_path= "&script_path"+"/../"+"&build_pkg"+"Pkg/"+"&build_target"+"Pkg"+"/Tools" 	
+  )
+  else
+  (
+  	&target_script_path= "&script_path"+"/../"+"&build_pkg"+"Pkg"+"/Tools" 
+  )
+  &set_target_specific_data= "&target_script_path/"+"boot_debug_target_data.cmm"
+  print " Boot_debug.cmm dependencies: "
+  
+  ; Check if target scripts exist
+  IF File.exist("&set_target_specific_data")
+  (
+    print " &set_target_specific_data found"
+  )
+  else
+  (
+    print " Enter path for boot_debug_target_data.cmm"
+    enter &set_target_specific_data
+  )
+  ; Define all default global variables
+  do &set_target_specific_data
+  
+  ;Set path of target scripts 
+  &set_target_specific_api="&target_script_path/"+"&set_target_specific_api"
+  &boot_log_script="&script_path/"+"&boot_log_script"
+
+  ; Check if target scripts exist
+  IF File.exist("&set_target_specific_api")
+  (
+    print " &set_target_specific_api found"
+  )
+  else
+  (
+    print " Enter path for boot_debug_target_api.cmm"
+    enter &set_target_specific_api
+  )
+  IF File.exist("&boot_log_script")
+  (
+    print " &boot_log_script found"
+  )
+  else
+  (
+    print "&boot_log_script not found"
+    print " Enter path for boot_log.cmm"
+    enter &boot_log_script
+  )  
+  
+  ;Change values according to commandline
+   if "&Option"!=""
+  (
+    &is_cmd_line=1
+  )
+
+  
+  ;================================================================================
+  ; Set Target Specific Subroutines. Cmm does not allow to "include" another cmm 
+  ; with api defines instead invoke the subroutine name along with the script defining it.
+  ;================================================================================
+  &SystemUp="do &set_target_specific_api SystemUp &target_script_path"
+  &SystemDown="do &set_target_specific_api SystemDown &target_script_path"
+  
+  
+  ;get absolute path for qfprom test script
+  &qfprom_test_framework="&script_path"+"/"+"&qfprom_test_framework"
+
+  ;get absolute path for ddr test script
+  &ddr_test_framework="&script_path"+"/"+"&ddr_test_framework"
+    
+  print
+  print
+  
+  
+  
+
+;============================================================================
+; Present user with main menu for debugging boot.  Manual selection is done.
+;============================================================================  
+&entry_point=0
+&simulator_debug=0
+
+
+MainMenu: 
+  print
+  print   
+  print "----------------------------------------------------------------"
+  print "|                                                              |"
+  print "|               Boot Debugger                                  |"
+  print "|     On targets with secboot3.0 architecture                  |"
+  print "|    Copyright (c) 2016-2018 by Qualcomm Technologies, Inc.    |"
+  print "|                                                              |"
+  print "----------------------------------------------------------------"
+  print
+  print
+  
+  
+  if &is_cmd_line==0
+  (
+    print "  0: Exit"
+    print "  1: Debug SBL1"
+    print "  2: Boot Test - Force device to enter download mode"
+    print "  3: Boot Test - Go till end of bootloader"
+    print "  4: Boot Logger - Log the bootup time, please powercycle the device first"
+    if OS.FILE("&ddr_test_framework")
+    (     
+      print "  5: DDR Test Framework"
+    )
+    if OS.FILE("&qfprom_test_framework")
+    (  
+      ; Show qfrom menu only if the script exists.
+      print "  6: Qfprom Menu - Launch Qfprom test framework"
+      &qfrom_script_exists=1
+    )
+    print "  7: Async Logger - Disable uart logging until boot is complete"  
+    print "  8: Load XBL Loader image symbols"  
+    print "  9: Load XBL Ramdump image symbols"  
+	print " 10: Load SBL crash dumps (64bit)"
+    print 
+    print " Please make a choice: "
+  
+    area.select MAIN
+    enter &Choice
+  )
+  else
+  (
+    &Choice="&Option"
+  )
+  
+  gosub CleanUpExit
+  if (("&Choice"!="8")&&("&Choice"!="9"))
+  ( 
+    &SystemDown
+  )  
+
+  if "&Choice"=="0"  
+  (  
+    print "...exiting Boot Debugger"
+    goto EndOfScript
+  )
+   
+  if "&Choice"=="1" 
+  ( 
+	&entry_point=1
+    gosub SBL1Start
+  )
+  
+  if "&Choice"=="2"
+  (
+    &entry_point=1
+    gosub EnterDLoad
+  )
+  
+  if "&Choice"=="3"
+  (
+    map.bo
+    &is_boot_test=1
+	&entry_point=1
+    gosub GoTillXblEnd
+  )
+  if "&Choice"=="4"
+  (
+    map.bo
+    &is_boot_test=0
+	&entry_point=1
+    gosub BootLogStart
+  )
+  if "&Choice"=="5"
+  (
+    &entry_point=1
+    gosub SBL1Start
+    do &ddr_test_framework
+  )  
+  
+
+  if "&Choice"=="7"
+  (
+    &entry_point=1
+    &is_boot_test=1
+    gosub GoAsyncUart
+  )
+  
+  if "&Choice"=="8" 
+  (  
+    gosub LoadXblLoaderSymbols
+  )
+
+  if "&Choice"=="9" 
+  (  
+    gosub LoadXblRamdumpSymbols
+  )
+  
+  if "&Choice"=="10" ;
+  (
+    &simulator_debug=1
+    gosub LoadSymbols SBL1 load no
+    cd &script_path
+    do load_boot_crash_dump_64.cmm
+	&simulator_debug=0
+  )
+  
+  if &is_cmd_line==0
+  (
+    goto MainMenu
+  )
+  else
+  (
+    goto EndOfScript  
+  )
+
+  
+;=====================================================
+; These are the various sub-routines as used by the script above
+;=====================================================
+ 
+;=====================================================
+;This Subroutine loads boot rom for RUMI
+;===================================================== 
+SetUpPBL:
+  local &script
+  global &TargetPresil
+  if "&platform"=="RUMI"
+  (
+    print " This option shall setup the debug windows "
+    print " and allow to run custom debug script "
+    print
+    ;print " Enter Presilicon Boot Init script: "
+    ;&TargetPresil=os.pwd();
+    &TargetPresil="&script_path"+"/../"+"&build_pkg"+"Pkg"+"/&build_target"+"Pkg"+"/Tools/PreSil/"
+    &script="&TargetPresil"+"rumi_setup.cmm"
+    ;enter &script
+	cd.do &script
+  )
+  winclear
+  area.reset
+  gosub SetupMainWindow  
+  gosub SetupDebugWindows yes
+  
+  return
+  
+;=====================================================
+;This Subroutine initializes intercom ports
+;===================================================== 
+IntercomInit:
+  if !intercom.ping(&APPS_CORE0_T32)
+  (
+    PRINT "APPS T32 Session: Inactive"
+    PRINT "Please start the T32 session on Apps Proc"
+    &APPS_CORE0_T32="FAIL"
+  )
+  return
+
+;Clear the download mode cookie
+ClearDloadCookie:
+  data.set &boot_dload_boot_misc_detect_addr %LONG 0x0
+  return
+
+;Set the download mode cookie
+SetDloadCookie:
+  D.S A:&boot_dload_boot_misc_detect_addr %LE %LONG &boot_dload_enable_value
+  return
+  
+;=====================================================
+; This Subroutine sets up apps for debug it will also 
+; init intercom if it hasn't been inited yet
+;=====================================================   
+AppsDebugInit:
+  
+  &SystemDown
+  cd &script_path
+  WAIT 1s
+  &SystemUp
+  b
+  map.bo
+  b.reset
+  y.reset
+  symbol.reset
+  cd &script_path
+  gosub LoadSymbols SBL1 load yes
+  return
+  
+;=====================================================
+; This Subroutine sets up apps for ramdump for debug it will also 
+; init intercom if it hasn't been inited yet
+;=====================================================   
+AppsDebugInit_woloadsym:
+  
+  &SystemDown
+  cd &script_path
+  WAIT 1s
+  &SystemUp
+  b
+  map.bo
+  b.reset
+  y.reset
+  symbol.reset
+  cd &script_path
+  return
+  
+
+;=======================================================
+; This Subroutine will start the boot logger / Boot Test
+;=======================================================
+BootLogStart:
+  sys.up
+  gosub ClearDloadCookie
+  print "--------------------Start Boot Log------------------"
+  print
+  print  
+  
+  cd &script_path
+
+  symbol.reset
+  b.delete /all
+  map.bo
+
+  runtime.reset
+  runtime.refA
+  &SystemDown
+  &SystemUp
+
+  ;load elfs
+  gosub LoadSymbols SBL1 load yes
+  gosub SetUpSysPath yes
+  gosub SetupDebugWindows yes  
+
+ 
+  ; Set flag so SBL1 loops at the end of boot logging and does not continue
+  ; into QSEE where SBL1 (L2/TCM) region will be reclaimed
+  
+  ; reset and setup boot shared imem
+  data.set &shared_imem_base++&boot_shared_imem_size %LE %Long &shared_imem_reset_val
+  data.set &shared_imem_boot_magic_num_addr %LONG &shared_imem_magic_num
+  data.set &shared_imem_version_addr %LONG &shared_imem_version_value
+  data.set &shared_imem_boot_etb_addr %LONG &boot_logger_loop_magic_num
+  g
+  
+  WAIT &sbl1_log_timeout
+  if (("&mode_switch"=="True")||("&mode_switch"=="true"))
+  (
+   g
+   WAIT &sbl1_log_timeout_post_reset
+  )
+
+  b
+
+  ;CD to correct loc
+  cd &script_path
+
+  ; Collect boot log
+  if "&logging_path"==""
+  (
+    area
+    print
+    print "Please enter the path to save boot logs , enter pwd for current dir: "
+    enter &logging_path
+    print
+    print
+  )
+  
+  if ("&logging_path"=="pwd")||("&logging_path"=="PWD")||("&logging_path"=="Pwd")
+  (
+    &logging_path=os.pwd()    
+  )
+
+  ;dump the log
+  do &boot_log_script &logging_path
+ 
+  print    
+  print "--------------------End Boot Log------------------"
+  print "Please verify boot log in the directory you provided"
+  print
+  print "Press enter to continue "
+  enter &YorN
+  
+  return 
+;=====================================================
+;This Subroutine checks if the given breakpoint address is hit
+;within the timeout
+;=====================================================
+Brkpt_check_addr:
+  ENTRY &breakpoint
+  &timeout=10.
+  WHILE &timeout>0
+  (
+	if !STATE.RUN()
+	(
+	  if Register(pc)==&breakpoint
+	     RETURN 1
+	  else
+	  (
+		print " FAIL: Please clear breakpoints and try again."
+		RETURN 0
+      )
+	)
+	WAIT 1.s
+	&timeout=&timeout-1	
+  )
+  RETURN 0
+
+;==========
+;=====================================================
+;This Subroutine checks if the given breakpoint is hit
+;within the timeout
+;=====================================================
+Brkpt_check:
+  ENTRY &breakpoint
+  &timeout=&brkpt_timeout
+  WHILE &timeout>0
+  (
+	if !STATE.RUN()
+	(
+	  if Register(pc)==Address.offset(&breakpoint)
+	     RETURN 1
+	  else
+	  (
+		print " FAIL: Please clear breakpoints and try again."
+		RETURN 0
+      )
+	)
+	WAIT 1.s
+	&timeout=&timeout-1	
+  )
+  RETURN 0
+
+;=====================================================
+;This Subroutine loads the required SBL1 symbols and 
+;then executes till the beginning of SBL1
+;=====================================================
+SBL1Start:
+
+  gosub AppsDebugInit 
+
+  ;clear the cookie
+  gosub ClearDloadCookie
+  b.s &sbl1_main_ctl
+  g  
+  GOSUB Brkpt_check &sbl1_main_ctl
+  ENTRY &result
+  if &result!=1
+  (
+  print " FAIL: Start of XBL Loader not reached"
+     goto EndOfScript
+  )
+  b.d &sbl1_main_ctl
+  gosub SetUpSysPath yes
+  gosub SetupDebugWindows yes
+  print "Stopped at start of XBL Loader"
+  print
+  
+  return 
+
+
+;=====================================================
+;This Subroutine loads the required QSEE symbols and 
+;then executes till the beginning of QSEE
+;=====================================================
+QSEEStart:
+
+  gosub AppsDebugInit 
+
+  ;clear the cookie
+  gosub ClearDloadCookie
+  
+  ; Clear all SBL info that was loaded during AppsDebugInit
+  b.reset
+  y.reset
+  symbol.reset
+
+  gosub LoadSymbols QSEE load yes
+
+  &SystemDown
+  &SystemUp
+
+  print
+  return 
+
+;=====================================================
+;This Subroutine loads the required XBL and XBL ramdump 
+;symbols and then enters download mode
+;=====================================================  
+EnterDLoad:
+
+  gosub AppsDebugInit_woloadsym
+  ;clear the debug cookie
+  gosub ClearDloadCookie
+  gosub SetDloadCookie
+  
+  gosub LoadSymbols XBLRAMDUMP load no
+  
+  b.s &xblramdumpentry
+  g
+  GOSUB Brkpt_check &xblramdumpentry
+  ENTRY &result
+  if &result!=1
+  (
+  print " FAIL: &xblramdumpentry not reached"
+     goto EndOfScript
+  ) 
+
+  gosub SetUpSysPath yes
+  gosub SetupDebugWindows yes
+  
+  print "Stopped at entry to RamDump segment. press 'go' to continue"
+  print
+
+  return
+
+;=====================================================
+;This Subroutine loads the required XBL symbols and 
+;then executes till end of XBL
+;=====================================================  
+GoTillXblEnd:
+  gosub AppsDebugInit 
+  ;clear the debug cookie
+  gosub ClearDloadCookie
+  map.bo
+  b.s &xblend
+  b.s &boot_error_handler
+  b.s &xbl_sync_error
+  b.s &xbl_system_error
+  
+   g  
+  GOSUB Brkpt_check &xblend
+  ENTRY &result
+  if &result!=1
+  (
+  print " FAIL: xbl end not reached"
+     goto EndOfScript
+  ) 
+  gosub SetUpSysPath yes
+  gosub SetupDebugWindows yes
+  
+  print "Stopped at End of XBL Loader"
+  print
+
+  return  
+  
+;=====================================================
+;This Subroutine loads the required XBL symbols and 
+;then executes till end of XBL. Logging messages are
+;store in RAM and then dumped to UART at end of XBL
+;=====================================================  
+GoAsyncUart:
+  gosub AppsDebugInit 
+  
+  ;clear the debug cookie
+  gosub ClearDloadCookie
+  map.bo
+  b.s &xblend
+  b.s &boot_error_handler
+  b.s &xbl_sync_error
+  b.s &xbl_system_error
+  
+  ; set flag for asynchronous uart output
+  data.set &shared_imem_boot_etb_addr %LONG &boot_logger_async_uart_magic_num
+
+  g  
+  GOSUB Brkpt_check &xblend
+  ENTRY &result
+  if &result!=1
+  (
+  print " FAIL: xbl end not reached"
+     goto EndOfScript
+  )
+
+  ; unset asnyc uart flag
+  data.set &shared_imem_boot_etb_addr %LONG 0
+   
+  gosub SetUpSysPath yes
+  gosub SetupDebugWindows yes
+  
+  print "Stopped at End of XBL Loader"
+  print
+
+  return
+
+  
+;===========================================================
+;This Subroutine loads only the required XBL Loader symbols 
+;===========================================================  
+LoadXblLoaderSymbols:
+  gosub LoadSymbols SBL1 load no  
+  print "XBL Loader Symbols loaded. Please manually setup needed debug windows"
+  print "Press enter to continue "
+  enter &Choice  
+  return
+  
+;============================================================
+;This Subroutine loads the required XBL Ramdump symbols. It 
+;also loads loader symbols since ramdump image uses some
+; api's from loader. 
+;============================================================
+LoadXblRamdumpSymbols:
+  gosub LoadSymbols SBL1 load no  
+  gosub LoadSymbols XBLRAMDUMP load no  
+  print "XBL Ramdump Symbols loaded. Please manually setup needed debug windows"
+  print "Press enter to continue "
+  enter &Choice
+  
+  return
+  
+  
+;****************************************************************************
+; Load or remove the boot loader symbols
+;****************************************************************************
+LoadSymbols:
+  local &cwd
+  local &boot_directory
+  ENTRY &bltype &loadordelete &remote
+
+  if ("&loadordelete"=="load")
+  (
+    if "&bltype"=="SBL1"
+    (
+		&cwd=os.pwd()
+		if "&sbl1elf"==""
+		(
+		    if (&simulator_debug==0)
+			(
+				gosub load_dll_symbols XBLLoader
+			)
+			if ("&ELFfilename"=="")
+			(
+			    
+				if os.dir("&BootBuildPath")
+				(
+					ChDir "&BootBuildPath/Build/"
+				)
+                
+				gosub GetELFfile XBLLOADER dll
+			)
+		)
+		else
+		(
+			&ELFfilename="&sbl1elf"
+		)
+    )
+    
+    if "&bltype"=="XBLRAMDUMP"
+    (
+		&cwd=os.pwd()
+		if "&xblramdumpelf"==""
+		(
+			gosub load_dll_symbols XBLRamDump
+			if ("&ELFfilename"=="")
+			(    
+			    
+				if os.dir("&BootBuildPath")
+				(
+					ChDir "&BootBuildPath/Build/"
+				)
+
+				gosub GetELFfile XBLRAMDUMP dll
+			)
+		)
+		else
+		(
+			&ELFfilename="&xblramdumpelf"
+		)
+    )
+    print "Elf File: &ELFfilename"
+    print
+    if ("&bltype"=="SBL1")||("&bltype"=="XBLRAMDUMP")
+    (
+      ; explicitly need to update sourcepath
+      data.load.elf &ELFfilename /nocode /noclear /strippart "QcomPkg" /sourcepath "&BootBuildPath/QcomPkg/"
+    )
+    else
+    (
+      data.load.elf &ELFfilename /nocode /noclear
+    )
+  )
+  else
+  (
+    symbol.delete
+  )
+return ; LoadSymbols
+
+load_dll_symbols:
+    ENTRY &imagetype
+    &ELFfilename=""
+	&temp_path=OS.TMPFILE() 
+	&hex_elf= "&temp_path"+"hex_elf.txt"
+	&des_path= "&temp_path"+"dll_path.txt"
+	&python_script ="&script_path/scripts/parse_elf.py"
+	if "&sbl1_entry_addr"==""
+    ( 
+		if ("&imagetype"=="XBLRamDump")
+		(
+			&sbl1_entry_addr=&sbl1_ramdump_entry
+		)
+		else
+		(
+			&sbl1_entry_addr=&sbl1_entry
+		)
+    )
+  
+	if (&entry_point==1)
+	(
+		b.s &sbl1_entry_addr /o 
+		g
+		GOSUB Brkpt_check_addr &sbl1_entry_addr
+		ENTRY &result
+		if &result!=1
+		(
+			print " FAIL: sbl1_entry not reached Please use the correct entry point"
+			return
+			
+		)
+	)
+	if OS.FILE(&hex_elf)==TRUE()
+	(
+		RM &hex_elf
+	)
+	Data.SAVE.AsciiHex &hex_elf &sbl1_entry_addr++&search_region
+	if OS.FILE(&des_path)==TRUE()
+	(
+		RM &des_path
+	)
+	
+	;check if python script exists 
+    if  OS.FILE(&python_script)==TRUE()
+    (		
+		;OS.COMMAND cmd /k python &python_script -f &hex_elf -o &des_path -i &imagetype
+	    OS.hidden python &python_script -f &hex_elf -o &des_path -i &imagetype
+	)
+	;check if python script ran and generated the string text file
+	GOSUB chk_file &des_path
+	ENTRY &result
+	if  &result!=1	
+	(
+		&env=OS.ENV(PATH)
+		&res=String.scan("&env", "Python27",0)
+		Var.IF &res<0
+		(
+			print "Please make sure python 2.7 is installed, and the path variable is set correctly"
+		)  
+    else
+    (
+     	print "File not found................"
+    )
+	return
+	)
+    ;Read the generated text file.
+	LOCAL &headerline
+	OPEN #1 &des_path /Read
+	READ #1 %LINE &headerline
+	PRINT "&headerline"
+	CLOSE #1
+	&ElfFilePath = "&headerline"
+	&ELFfilename = "&crm_build_path"+"/"+"&ElfFilePath"
+	;GOSUB search_build &ElfFilePath
+return ; load_dll_symbols
+
+
+;****************************************************************************
+; Check if the txt file generated by python script present
+;****************************************************************************
+chk_file:  
+  ENTRY &des_path
+  &timeout=5.
+  WHILE &timeout>0
+  (
+	if OS.FILE(&des_path)==TRUE()
+	    RETURN 1
+	else
+	(
+	    WAIT 1.s
+	   &timeout=&timeout-1	
+    )
+  )
+  RETURN 0	
+	
+	
+;****************************************************************************
+; Select an ELF file from the dialog window
+;****************************************************************************
+GetELFfile:
+  ENTRY &imagetype &file_suffix
+  print "Select &imagetype image file in browser"
+  local &filename
+  dialog.file *."&file_suffix"
+  entry &filename
+  if "&filename"==""
+  (
+    print "Failed to select file. Exiting..."
+    return
+  )
+  &ELFfilename="&filename"
+  print "Elf File: &ELFfilename"
+return ; GetELFfile
+
+
+;***************************************************************************
+; Setup access to boot source directories
+;***************************************************************************
+SetUpSysPath:
+  y.spath --
+  print "Adding paths...."
+  y.spath.srd "&BootBuildPath/QcomPkg/"+"&build_pkg"+"Pkg/Library/XBLLoaderLib"
+  y.spath.srd "&BootBuildPath/QcomPkg/"+"&build_pkg"+"Pkg/Library/XBLRamDumpLib"
+  y.spath.srd "&BootBuildPath/QcomPkg/XBLLoader"
+  y.spath.srd "&BootBuildPath/QcomPkg/XBLRamDump"
+  y.spath.srd "&BootBuildPath/QcomPkg/"+"&build_pkg"+"Pkg/Library/DDRTargetLib"
+  
+return ; SetUpSysPath
+
+
+;****************************************************************************
+; Setup and display the windows to debug the processor
+;****************************************************************************
+SetupDebugWindows:
+  
+  TOOLBAR ON
+  STATUSBAR ON
+
+  WINPOS 0.0 0.0 68% 65% 12. 1. W000
+  DATA.list
+ 
+  WINPOS 68% 0. 32% 50% 0. 0. W002
+  register /spotlight
+ 
+  setup.var %open.on %hex %symbol
+
+  WINPOS  68% 50% 32% 48% 0. 0. W003
+  Var.Frame
+  
+  return ; SetupDebugWindows
+
+;****************************************************************************
+; Setup main window
+;****************************************************************************
+SetupMainWindow:
+  WINPOS 0% 50% 68% 50% 0. 0. W001
+  Area.create MAIN
+  Area.view MAIN
+  Area.select MAIN
+  return ;SetupMainWindow
+  
+;=====================================================
+; Function to clean up just before exit
+;=====================================================
+CleanUpExit:
+  ;--------------------------------------------------------
+  ; ok we're finished completely, clean up for exit
+  ;--------------------------------------------------------
+  b.delete /all
+  gosub LoadSymbols "" delete
+  return ; CleanupExit
+
+
+  
+EndOfScript:
+  enddo

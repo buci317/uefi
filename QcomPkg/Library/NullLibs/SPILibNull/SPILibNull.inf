@@ -1,0 +1,40 @@
+#/** @file SPILibNull.inf
+#  
+#  SPI Library INF file
+#  
+#  Copyright (c) 2021  Qualcomm Technologies, Inc. All rights reserved.
+#
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+#
+# when       who     what, where, why
+# --------   ---     ----------------------------------------------------------
+# 08/10/21   bng     Intial Revision for SPILib
+#
+#==============================================================================
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = SPILib
+  FILE_GUID                      = 8FD41A5E-D13F-4311-AD19-DF1A84236496
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = SPILib
+
+[BuildOptions]
+  RVCT:*_*_*_CC_FLAGS = --diag_error=warning --diag_suppress 3017 
+  GCC:*_*_*_CC_FLAGS = -Werror=uninitialized
+
+[Sources.common]
+  SPIApi.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  QcomPkg/QcomPkg.dec
+#  QcomSdkPkg/QcomSdkPkg.dec
+
+[LibraryClasses]

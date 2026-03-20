@@ -1,0 +1,473 @@
+#ifndef _AW862X_H_LK_
+#define _AW862X_H_LK_
+
+#define AW862X_REG_MAX			(0xff)
+
+enum aw862x_haptic_work_mode {
+	AW862X_HAPTIC_STANDBY_MODE = 0,
+	AW862X_HAPTIC_RAM_MODE = 1,
+	AW862X_HAPTIC_RAM_LOOP_MODE = 2,
+	AW862X_HAPTIC_CONT_MODE = 3,
+	AW862X_HAPTIC_RTP_MODE = 4,
+	AW862X_HAPTIC_TRIG_MODE = 5,
+};
+
+enum aw862x_haptic_vbat_comp_mode {
+	AW862X_HAPTIC_VBAT_SW_COMP_MODE = 0,
+	AW862X_HAPTIC_VBAT_HW_COMP_MODE = 1,
+};
+
+enum aw862x_haptic_ram_vbat_comp_mode {
+	AW862X_HAPTIC_RAM_VBAT_COMP_DISABLE = 0,
+	AW862X_HAPTIC_RAM_VBAT_COMP_ENABLE = 1,
+};
+
+enum aw862x_haptic_cali_lra {
+	AW862X_HAPTIC_ZERO = 0,
+	AW862X_HAPTIC_F0_CALI_LRA = 1,
+	AW862X_HAPTIC_RTP_CALI_LRA = 2,
+};
+
+struct aw862x {
+	unsigned char chipid_flag;
+	unsigned char play_mode;
+	unsigned char max_pos_beme;
+	unsigned char max_neg_beme;
+	unsigned int f0;
+	int f0_value;
+	int f0_pre;
+	int f0_calib_data;
+	int lra_calib_data;
+	int cont_drv_lvl;
+	int cont_drv_lvl_ov;
+	int cont_td;
+	int cont_zc_thr;
+	int cont_num_brk;
+};
+
+struct aw862x_dts_data {
+	unsigned int aw862x_f0_pre;
+	unsigned int aw862x_f0_cali_percen;
+	unsigned int aw862x_cont_drv_lvl;
+	unsigned int aw862x_cont_drv_lvl_ov;
+	unsigned int aw862x_cont_td;
+	unsigned int aw862x_cont_zc_thr;
+	unsigned int aw862x_cont_num_brk;
+	unsigned int aw862x_f0_coeff;
+	unsigned int aw862x_brake_cont_config[3][8];
+	unsigned int aw862x_f0_trace_parameter[4];
+	unsigned int aw862x_bemf_config[4];
+	unsigned int aw862x_sw_brake[2];
+	unsigned int aw862x_tset;
+};
+
+/********************************************
+ * Register List
+ *******************************************/
+#define AW862X_REG_ID			(0x00)
+#define AW862X_REG_SYSST		(0x01)
+#define AW862X_REG_SYSINT		(0x02)
+#define AW862X_REG_SYSINTM		(0x03)
+#define AW862X_REG_SYSCTRL		(0x04)
+#define AW862X_REG_GO			(0x05)
+#define AW862X_REG_RTP_DATA		(0x06)
+#define AW862X_REG_WAVSEQ1		(0x07)
+#define AW862X_REG_WAVSEQ2		(0x08)
+#define AW862X_REG_WAVSEQ3		(0x09)
+#define AW862X_REG_WAVSEQ4		(0x0a)
+#define AW862X_REG_WAVSEQ5		(0x0b)
+#define AW862X_REG_WAVSEQ6		(0x0c)
+#define AW862X_REG_WAVSEQ7		(0x0d)
+#define AW862X_REG_WAVSEQ8		(0x0e)
+#define AW862X_REG_WAVLOOP1		(0x0f)
+#define AW862X_REG_WAVLOOP2		(0x10)
+#define AW862X_REG_WAVLOOP3		(0x11)
+#define AW862X_REG_WAVLOOP4		(0x12)
+#define AW862X_REG_MAIN_LOOP		(0x13)
+#define AW862X_REG_TRG1_SEQP		(0x14)
+#define AW862X_REG_TRG1_SEQN		(0x17)
+#define AW862X_REG_PLAY_PRIO		(0x1a)
+#define AW862X_REG_TRG_CFG1		(0x1b)
+#define AW862X_REG_TRG_CFG2		(0x1c)
+#define AW862X_REG_DBGCTRL		(0x20)
+#define AW862X_REG_BASE_ADDRH		(0x21)
+#define AW862X_REG_BASE_ADDRL		(0x22)
+#define AW862X_REG_FIFO_AEH		(0x23)
+#define AW862X_REG_FIFO_AEL		(0x24)
+#define AW862X_REG_FIFO_AFH		(0x25)
+#define AW862X_REG_FIFO_AFL		(0x26)
+#define AW862X_REG_WAKE_DLY		(0x27)
+#define AW862X_REG_START_DLY		(0x28)
+#define AW862X_REG_END_DLY_H		(0x29)
+#define AW862X_REG_END_DLY_L		(0x2a)
+#define AW862X_REG_DATCTRL		(0x2b)
+#define AW862X_REG_PWMPRC		(0x2d)
+#define AW862X_REG_PWMDBG		(0x2e)
+#define AW862X_REG_DBGSTAT		(0x30)
+#define AW862X_REG_WAVECTRL		(0x31)
+#define AW862X_REG_BRAKE0_CTRL		(0x32)
+#define AW862X_REG_BRAKE1_CTRL		(0x33)
+#define AW862X_REG_BRAKE2_CTRL		(0x34)
+#define AW862X_REG_BRAKE_NUM		(0x35)
+#define AW862X_REG_ANACTRL		(0x38)
+#define AW862X_REG_SW_BRAKE		(0x39)
+#define AW862X_REG_DATDBG		(0x3b)
+#define AW862X_REG_WDCTRL		(0x3c)
+#define AW862X_REG_PRLVL		(0x3e)
+#define AW862X_REG_PRTIME		(0x3f)
+#define AW862X_REG_RAMADDRH		(0x40)
+#define AW862X_REG_RAMADDRL		(0x41)
+#define AW862X_REG_RAMDATA		(0x42)
+#define AW862X_REG_GLB_STATE		(0x47)
+#define AW862X_REG_CONT_CTRL		(0x48)
+#define AW862X_REG_F_PRE_H		(0x49)
+#define AW862X_REG_F_PRE_L		(0x4a)
+#define AW862X_REG_TD_H			(0x4b)
+#define AW862X_REG_TD_L			(0x4c)
+#define AW862X_REG_TSET			(0x4d)
+#define AW862X_REG_THRS_BRA_RAP		(0x4e)
+#define AW862X_REG_THRS_BRA_END		(0x4f)
+#define AW862X_REG_EF_RDATAH		(0x55)
+#define AW862X_REG_TRIM_LRA		(0x5b)
+#define AW862X_REG_R_SPARE		(0x5d)
+#define AW862X_REG_DETCTRL		(0x5f)
+#define AW862X_REG_RLDET		(0x60)
+#define AW862X_REG_OSDET		(0x61)
+#define AW862X_REG_VBATDET		(0x62)
+#define AW862X_REG_ADCTEST		(0x66)
+#define AW862X_REG_BEMFTEST		(0x67)
+#define AW862X_REG_F_LRA_F0_H		(0x68)
+#define AW862X_REG_F_LRA_F0_L		(0x69)
+#define AW862X_REG_F_LRA_CONT_H		(0x6a)
+#define AW862X_REG_F_LRA_CONT_L		(0x6b)
+#define AW862X_REG_WAIT_VOL_MP		(0x6e)
+#define AW862X_REG_WAIT_VOL_MN		(0x6f)
+#define AW862X_REG_BEMF_VOL_H		(0x70)
+#define AW862X_REG_BEMF_VOL_L		(0x71)
+#define AW862X_REG_ZC_THRSH_H		(0x72)
+#define AW862X_REG_ZC_THRSH_L		(0x73)
+#define AW862X_REG_BEMF_VTHH_H		(0x74)
+#define AW862X_REG_BEMF_VTHH_L		(0x75)
+#define AW862X_REG_BEMF_VTHL_H		(0x76)
+#define AW862X_REG_BEMF_VTHL_L		(0x77)
+#define AW862X_REG_BEMF_NUM		(0x78)
+#define AW862X_REG_DRV_TIME		(0x79)
+#define AW862X_REG_TIME_NZC		(0x7a)
+#define AW862X_REG_DRV_LVL		(0x7b)
+#define AW862X_REG_DRV_LVL_OV		(0x7c)
+#define AW862X_REG_NUM_F0_1		(0x7d)
+#define AW862X_REG_NUM_F0_2		(0x7e)
+#define AW862X_REG_NUM_F0_3		(0x7f)
+
+
+/******************************************************
+ * Register Detail
+ *****************************************************/
+ /* SYSST  0x01 */
+#define AW862X_BIT_SYSST_OVS				(1<<6)
+#define AW862X_BIT_SYSST_UVLS				(1<<5)
+#define AW862X_BIT_SYSST_FF_AES				(1<<4)
+#define AW862X_BIT_SYSST_FF_AFS				(1<<3)
+#define AW862X_BIT_SYSST_OCDS				(1<<2)
+#define AW862X_BIT_SYSST_OTS				(1<<1)
+#define AW862X_BIT_SYSST_DONES				(1<<0)
+
+ /* SYSINT  0x02 */
+#define AW862X_BIT_SYSINT_OVI				(1<<6)
+#define AW862X_BIT_SYSINT_UVLI				(1<<5)
+#define AW862X_BIT_SYSINT_FF_AEI			(1<<4)
+#define AW862X_BIT_SYSINT_FF_AFI			(1<<3)
+#define AW862X_BIT_SYSINT_OCDI				(1<<2)
+#define AW862X_BIT_SYSINT_OTI				(1<<1)
+#define AW862X_BIT_SYSINT_DONEI				(1<<0)
+
+ /* SYSINTM 0x03 */
+#define AW862X_BIT_SYSINTM_OV_MASK			(~(1<<6))
+#define AW862X_BIT_SYSINTM_OV_OFF			(1<<6)
+#define AW862X_BIT_SYSINTM_OV_EN			(0<<6)
+#define AW862X_BIT_SYSINTM_UVLO_MASK			(~(1<<5))
+#define AW862X_BIT_SYSINTM_UVLO_OFF			(1<<5)
+#define AW862X_BIT_SYSINTM_UVLO_EN			(0<<5)
+#define AW862X_BIT_SYSINTM_FF_AE_MASK			(~(1<<4))
+#define AW862X_BIT_SYSINTM_FF_AE_OFF			(1<<4)
+#define AW862X_BIT_SYSINTM_FF_AE_EN			(0<<4)
+#define AW862X_BIT_SYSINTM_FF_AF_MASK			(~(1<<3))
+#define AW862X_BIT_SYSINTM_FF_AF_OFF			(1<<3)
+#define AW862X_BIT_SYSINTM_FF_AF_EN			(0<<3)
+#define AW862X_BIT_SYSINTM_OCD_MASK			(~(1<<2))
+#define AW862X_BIT_SYSINTM_OCD_OFF			(1<<2)
+#define AW862X_BIT_SYSINTM_OCD_EN			(0<<2)
+#define AW862X_BIT_SYSINTM_OT_MASK			(~(1<<1))
+#define AW862X_BIT_SYSINTM_OT_OFF			(1<<1)
+#define AW862X_BIT_SYSINTM_OT_EN			(0<<1)
+#define AW862X_BIT_SYSINTM_DONE_MASK			(~(1<<0))
+#define AW862X_BIT_SYSINTM_DONE_OFF			(1<<0)
+#define AW862X_BIT_SYSINTM_DONE_EN			(0<<0)
+
+ /* SYSCTRL 0x04 */
+#define AW862X_BIT_SYSCTRL_WAVDAT_MODE_MASK		(~(3<<6))
+#define AW862X_BIT_SYSCTRL_WAVDAT_MODE_4X		(3<<6)
+#define AW862X_BIT_SYSCTRL_WAVDAT_MODE_2X		(0<<6)
+#define AW862X_BIT_SYSCTRL_WAVDAT_MODE_1X		(1<<6)
+#define AW862X_BIT_SYSCTRL_RAMINIT_MASK			(~(1<<5))
+#define AW862X_BIT_SYSCTRL_RAMINIT_EN			(1<<5)
+#define AW862X_BIT_SYSCTRL_RAMINIT_OFF			(0<<5)
+#define AW862X_BIT_SYSCTRL_PLAY_MODE_MASK		(~(3<<2))
+#define AW862X_BIT_SYSCTRL_PLAY_MODE_CONT		(2<<2)
+#define AW862X_BIT_SYSCTRL_PLAY_MODE_RTP		(1<<2)
+#define AW862X_BIT_SYSCTRL_PLAY_MODE_RAM		(0<<2)
+#define AW862X_BIT_SYSCTRL_WORK_MODE_MASK		(~(1<<0))
+#define AW862X_BIT_SYSCTRL_STANDBY			(1<<0)
+#define AW862X_BIT_SYSCTRL_ACTIVE			(0<<0)
+
+ /* GO 0x05 */
+#define AW862X_BIT_GO_MASK				(~(1<<0))
+#define AW862X_BIT_GO_ENABLE				(1<<0)
+#define AW862X_BIT_GO_DISABLE				(0<<0)
+
+ /* WAVSEQ1 0x07 */
+#define AW862X_BIT_WAVSEQ1_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ1_WAV_FRM_SEQ1_MASK		(~(127<<0))
+
+ /* WAVSEQ2 0x08 */
+#define AW862X_BIT_WAVSEQ2_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ2_WAV_FRM_SEQ2_MASK		(~(127<<0))
+
+ /* WAVSEQ3 0x09 */
+#define AW862X_BIT_WAVSEQ3_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ3_WAV_FRM_SEQ3_MASK		(~(127<<0))
+
+ /* WAVSEQ4 0x0A */
+#define AW862X_BIT_WAVSEQ4_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ4_WAV_FRM_SEQ4_MASK		(~(127<<0))
+
+ /* WAVSEQ5 0X0B */
+#define AW862X_BIT_WAVSEQ5_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ5_WAV_FRM_SEQ5_MASK		(~(127<<0))
+
+ /* WAVSEQ6 0X0C */
+#define AW862X_BIT_WAVSEQ6_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ6_WAV_FRM_SEQ6_MASK		(~(127<<0))
+
+ /* WAVSEQ7 */
+#define AW862X_BIT_WAVSEQ7_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ7_WAV_FRM_SEQ7_MASK		(~(127<<0))
+
+ /* WAVSEQ8 */
+#define AW862X_BIT_WAVSEQ8_WAIT				(1<<7)
+#define AW862X_BIT_WAVSEQ8_WAV_FRM_SEQ8_MASK		(~(127<<0))
+
+ /* WAVLOOP */
+#define AW862X_BIT_WAVLOOP_SEQN_MASK			(~(15<<4))
+#define AW862X_BIT_WAVLOOP_SEQNP1_MASK			(~(15<<0))
+#define AW862X_BIT_WAVLOOP_INIFINITELY			(15<<0)
+
+ /* WAVLOOP1 */
+#define AW862X_BIT_WAVLOOP1_SEQ1_MASK			(~(15<<4))
+#define AW862X_BIT_WAVLOOP1_SEQ2_MASK			(~(15<<0))
+
+ /* WAVLOOP2 */
+#define AW862X_BIT_WAVLOOP2_SEQ3_MASK			(~(15<<4))
+#define AW862X_BIT_WAVLOOP2_SEQ4_MASK			(~(15<<0))
+
+ /* WAVLOOP3 */
+#define AW862X_BIT_WAVLOOP3_SEQ5_MASK			(~(15<<4))
+#define AW862X_BIT_WAVLOOP3_SEQ6_MASK			(~(15<<0))
+
+ /* WAVLOOP4 */
+#define AW862X_BIT_WAVLOOP4_SEQ7_MASK			(~(15<<4))
+#define AW862X_BIT_WAVLOOP4_SEQ8_MASK			(~(15<<0))
+
+
+ /* PLAYPRIO */
+#define AW862X_BIT_PLAYPRIO_GO_MASK			(~(3<<6))
+#define AW862X_BIT_PLAYPRIO_TRIG3_MASK			(~(3<<4))
+#define AW862X_BIT_PLAYPRIO_TRIG2_MASK			(~(3<<2))
+#define AW862X_BIT_PLAYPRIO_TRIG1_MASK			(~(3<<0))
+
+ /* TRGCFG1 */
+#define AW862X_BIT_TRGCFG1_TRG3_POLAR_MASK		(~(1<<5))
+#define AW862X_BIT_TRGCFG1_TRG3_POLAR_NEG		(1<<5)
+#define AW862X_BIT_TRGCFG1_TRG3_POLAR_POS		(0<<5)
+#define AW862X_BIT_TRGCFG1_TRG3_EDGE_MASK		(~(1<<4))
+#define AW862X_BIT_TRGCFG1_TRG3_EDGE_POS		(1<<4)
+#define AW862X_BIT_TRGCFG1_TRG3_EDGE_POS_NEG		(0<<4)
+#define AW862X_BIT_TRGCFG1_TRG2_POLAR_MASK		(~(1<<3))
+#define AW862X_BIT_TRGCFG1_TRG2_POLAR_NEG		(1<<3)
+#define AW862X_BIT_TRGCFG1_TRG2_POLAR_POS		(0<<3)
+#define AW862X_BIT_TRGCFG1_TRG2_EDGE_MASK		(~(1<<2))
+#define AW862X_BIT_TRGCFG1_TRG2_EDGE_POS		(1<<2)
+#define AW862X_BIT_TRGCFG1_TRG2_EDGE_POS_NEG		(0<<2)
+#define AW862X_BIT_TRGCFG1_TRG1_POLAR_MASK		(~(1<<1))
+#define AW862X_BIT_TRGCFG1_TRG1_POLAR_NEG		(1<<1)
+#define AW862X_BIT_TRGCFG1_TRG1_POLAR_POS		(0<<1)
+#define AW862X_BIT_TRGCFG1_TRG1_EDGE_MASK		(~(1<<0))
+#define AW862X_BIT_TRGCFG1_TRG1_EDGE_POS		(1<<0)
+#define AW862X_BIT_TRGCFG1_TRG1_EDGE_POS_NEG		(0<<0)
+
+ /* TRGCFG2 */
+#define AW862X_BIT_TRGCFG2_TRG3_ENABLE_MASK		(~(1<<2))
+#define AW862X_BIT_TRGCFG2_TRG3_ENABLE			(1<<2)
+#define AW862X_BIT_TRGCFG2_TRG3_DISABLE			(0<<2)
+#define AW862X_BIT_TRGCFG2_TRG2_ENABLE_MASK		(~(1<<1))
+#define AW862X_BIT_TRGCFG2_TRG2_ENABLE			(1<<1)
+#define AW862X_BIT_TRGCFG2_TRG2_DISABLE			(0<<1)
+#define AW862X_BIT_TRGCFG2_TRG1_ENABLE_MASK		(~(1<<0))
+#define AW862X_BIT_TRGCFG2_TRG1_ENABLE			(1<<0)
+#define AW862X_BIT_TRGCFG2_TRG1_DISABLE			(0<<0)
+
+ /*DBGCTRL 0X20 */
+#define AW862X_BIT_DBGCTRL_INTN_TRG_SEL_MASK		(~(1<<5))
+#define AW862X_BIT_DBGCTRL_INTN_SEL_ENABLE		(1<<5)
+#define AW862X_BIT_DBGCTRL_TRG_SEL_ENABLE		(0<<5)
+#define AW862X_BIT_DBGCTRL_INT_MODE_MASK		(~(3<<2))
+#define AW862X_BIT_DBGCTRL_INTN_LEVEL_MODE		(0<<2)
+#define AW862X_BIT_DBGCTRL_INT_MODE_EDGE		(1<<2)
+#define AW862X_BIT_DBGCTRL_INTN_POSEDGE_MODE		(2<<2)
+#define AW862X_BIT_DBGCTRL_INTN_BOTH_EDGE_MODE		(3<<2)
+
+ /* DATCTRL */
+#define AW862X_BIT_DATCTRL_FC_MASK			(~(1<<6))
+#define AW862X_BIT_DATCTRL_FC_1000HZ			(3<<6)
+#define AW862X_BIT_DATCTRL_FC_800HZ			(3<<6)
+#define AW862X_BIT_DATCTRL_FC_600HZ			(1<<6)
+#define AW862X_BIT_DATCTRL_FC_400HZ			(0<<6)
+#define AW862X_BIT_DATCTRL_LPF_ENABLE_MASK		(~(1<<5))
+#define AW862X_BIT_DATCTRL_LPF_ENABLE			(1<<5)
+#define AW862X_BIT_DATCTRL_LPF_DISABLE			(0<<5)
+
+ /*PWMPRC 0X2D */
+#define AW862X_BIT_PWMPRC_PRC_EN_MASK			(~(1<<7))
+#define AW862X_BIT_PWMPRC_PRC_ENABLE			(1<<7)
+#define AW862X_BIT_PWMPRC_PRC_DISABLE			(0<<7)
+#define AW862X_BIT_PWMPRC_PRCTIME_MASK			(~(0x7f<<0))
+
+ /* PWMDBG */
+#define AW862X_BIT_PWMDBG_PWM_MODE_MASK			(~(3<<5))
+#define AW862X_BIT_PWMDBG_PWM_12K			(3<<5)
+#define AW862X_BIT_PWMDBG_PWM_24K			(2<<5)
+#define AW862X_BIT_PWMDBG_PWM_48K			(0<<5)
+
+/* GLB_STATE 0x47*/
+#define AW862X_BIT_GLBRD5_STATE_MASK			(~(15<<0))
+#define AW862X_BIT_GLBRD5_STATE_STANDBY			(0<<0)
+#define AW862X_BIT_GLBRD5_STATE_WAKEUP			(1<<0)
+#define AW862X_BIT_GLBRD5_STATE_STARTUP			(2<<0)
+#define AW862X_BIT_GLBRD5_STATE_WAIT			(3<<0)
+#define AW862X_BIT_GLBRD5_STATE_CONT_GO			(6<<0)
+#define AW862X_BIT_GLBRD5_STATE_RAM_GO			(7<<0)
+#define AW862X_BIT_GLBRD5_STATE_RTP_GO			(8<<0)
+#define AW862X_BIT_GLBRD5_STATE_TRIG_GO			(9<<0)
+#define AW862X_BIT_GLBRD5_STATE_I2S_GO			(10<<0)
+#define AW862X_BIT_GLBRD5_STATE_BRAKE			(11<<0)
+#define AW862X_BIT_GLBRD5_STATE_END			(12<<0)
+
+ /* WAVECTRL */
+#define AW862X_BIT_WAVECTRL_NUM_OV_DRIVER_MASK		(~(0xF<<4))
+#define AW862X_BIT_WAVECTRL_NUM_OV_DRIVER		(0<<4)
+
+ /* BST_AUTO */
+#define AW862X_BIT_BST_AUTO_BST_AUTOSW_MASK		(~(1<<2))
+#define AW862X_BIT_BST_AUTO_BST_AUTOMATIC_BOOST		(1<<2)
+#define AW862X_BIT_BST_AUTO_BST_MANUAL_BOOST		(0<<2)
+
+ /* CONT_CTRL */
+#define AW862X_BIT_CONT_CTRL_ZC_DETEC_MASK		(~(1<<7))
+#define AW862X_BIT_CONT_CTRL_ZC_DETEC_ENABLE		(1<<7)
+#define AW862X_BIT_CONT_CTRL_ZC_DETEC_DISABLE		(0<<7)
+#define AW862X_BIT_CONT_CTRL_WAIT_PERIOD_MASK		(~(3<<5))
+#define AW862X_BIT_CONT_CTRL_WAIT_8PERIOD		(3<<5)
+#define AW862X_BIT_CONT_CTRL_WAIT_4PERIOD		(2<<5)
+#define AW862X_BIT_CONT_CTRL_WAIT_2PERIOD		(1<<5)
+#define AW862X_BIT_CONT_CTRL_WAIT_1PERIOD		(0<<5)
+#define AW862X_BIT_CONT_CTRL_MODE_MASK			(~(1<<4))
+#define AW862X_BIT_CONT_CTRL_BY_DRV_TIME		(1<<4)
+#define AW862X_BIT_CONT_CTRL_BY_GO_SIGNAL		(0<<4)
+#define AW862X_BIT_CONT_CTRL_EN_CLOSE_MASK		(~(1<<3))
+#define AW862X_BIT_CONT_CTRL_CLOSE_PLAYBACK		(1<<3)
+#define AW862X_BIT_CONT_CTRL_OPEN_PLAYBACK		(0<<3)
+#define AW862X_BIT_CONT_CTRL_F0_DETECT_MASK		(~(1<<2))
+#define AW862X_BIT_CONT_CTRL_F0_DETECT_ENABLE		(1<<2)
+#define AW862X_BIT_CONT_CTRL_F0_DETECT_DISABLE		(0<<2)
+#define AW862X_BIT_CONT_CTRL_O2C_MASK			(~(1<<1))
+#define AW862X_BIT_CONT_CTRL_O2C_ENABLE			(1<<1)
+#define AW862X_BIT_CONT_CTRL_O2C_DISABLE		(0<<1)
+#define AW862X_BIT_CONT_CTRL_AUTO_BRK_MASK		(~(1<<0))
+#define AW862X_BIT_CONT_CTRL_AUTO_BRK_ENABLE		(1<<0)
+#define AW862X_BIT_CONT_CTRL_AUTO_BRK_DISABLE		(0<<0)
+
+#define AW862X_BIT_D2SCFG_CLK_ADC_MASK			(~(7<<5))
+#define AW862X_BIT_D2SCFG_CLK_ASC_1P5MHZ		(3<<5)
+
+#define AW862X_BIT_D2SCFG_GAIN_MASK			(~(7<<0))
+#define AW862X_BIT_D2SCFG_GAIN_40			(7<<0)
+ /* DETCTRL */
+#define AW862X_BIT_DETCTRL_RL_OS_MASK			(~(1<<6))
+#define AW862X_BIT_DETCTRL_RL_DETECT			(1<<6)
+#define AW862X_BIT_DETCTRL_OS_DETECT			(0<<6)
+#define AW862X_BIT_DETCTRL_PROTECT_MASK			(~(1<<5))
+#define AW862X_BIT_DETCTRL_PROTECT_NO_ACTION		(1<<5)
+#define AW862X_BIT_DETCTRL_PROTECT_SHUTDOWN		(0<<5)
+#define AW862X_BIT_DETCTRL_VBAT_GO_MASK			(~(1<<1))
+#define AW862X_BIT_DETCTRL_VABT_GO_ENABLE		(1<<1)
+#define AW862X_BIT_DETCTRL_VBAT_GO_DISBALE		(0<<1)
+#define AW862X_BIT_DETCTRL_DIAG_GO_MASK			(~(1<<0))
+#define AW862X_BIT_DETCTRL_DIAG_GO_ENABLE		(1<<0)
+#define AW862X_BIT_DETCTRL_DIAG_GO_DISABLE		(0<<0)
+
+
+#define AW862X_BIT_RAMADDRH_MASK			(~(0x1F<<0))
+
+ /* VBAT MODE */
+#define AW862X_BIT_DETCTRL_VBAT_MODE_MASK		(~(1<<6))
+#define AW862X_BIT_DETCTRL_VBAT_HW_COMP			(1<<6)
+#define AW862X_BIT_DETCTRL_VBAT_SW_COMP			(0<<6)
+
+
+ /* ANACTRL */
+#define AW862X_BIT_ANACTRL_LRA_SRC_MASK			(~(1<<5))
+#define AW862X_BIT_ANACTRL_LRA_SRC_REG			(1<<5)
+#define AW862X_BIT_ANACTRL_LRA_SRC_EFUSE		(0<<5)
+#define AW862X_BIT_ANACTRL_EN_IO_PD1_MASK		(~(1<<0))
+#define AW862X_BIT_ANACTRL_EN_IO_PD1_HIGH		(1<<0)
+#define AW862X_BIT_ANACTRL_EN_IO_PD1_LOW		(0<<0)
+
+/* SW_BRAKE */
+#define AW862X_BIT_EN_BRAKE_CONT_MASK			(~(1<<3))
+#define AW862X_BIT_EN_BRAKE_CONT_ENABLE			(1<<3)
+#define AW862X_BIT_EN_BRAKE_CONT_DISABLE		(0<<3)
+#define AW862X_BIT_EN_BRAKE_RAM_MASK			(~(1<<2))
+#define AW862X_BIT_EN_BRAKE_RAM_ENABLE			(1<<2)
+#define AW862X_BIT_EN_BRAKE_RAM_DISABLE			(0<<2)
+#define AW862X_BIT_EN_BRAKE_RTP_MASK			(~(1<<1))
+#define AW862X_BIT_EN_BRAKE_RTP_ENABLE			(1<<1)
+#define AW862X_BIT_EN_BRAKE_RTP_DISABLE			(0<<1)
+#define AW862X_BIT_EN_BRAKE_TRIG_MASK			(~(1<<0))
+#define AW862X_BIT_EN_BRAKE_TRIG_ENABLE			(1<<0)
+#define AW862X_BIT_EN_BRAKE_TRIG_DISABLE		(0<<0)
+
+/* PRLVL */
+#define AW862X_BIT_PRLVL_PR_EN_MASK			(~(1<<7))
+#define AW862X_BIT_PRLVL_PR_ENABLE			(1<<7)
+#define AW862X_BIT_PRLVL_PR_DISABLE			(0<<7)
+#define AW862X_BIT_PRLVL_PRLVL_MASK			(~(0x7f<<0))
+
+/* PRTIME */
+#define AW862X_BIT_PRTIME_PRTIME_MASK			(~(0xff<<0))
+
+#define AW862X_BIT_BEMF_NUM_BRK_MASK			(~(0xf<<0))
+
+/* TD_H 0x4b TD_brake */
+#define AW862X_BIT_TDH_TD_BRAKE_MASK			(~(0xF<<4))
+#define AW862X_BIT_R_SPARE_MASK				(~(1<<7))
+#define AW862X_BIT_R_SPARE_ENABLE			(1<<7)
+
+
+/**********************************************************
+ *
+ * [Extern Function]
+ *
+ *********************************************************/
+extern struct aw_func aw862x_func_list;
+#endif
+

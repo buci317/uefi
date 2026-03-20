@@ -1,0 +1,46 @@
+;****************************************************************************
+;**         boot_debug.cmm
+;**
+;**         This script performs setup for debugging on secboot 3.0 Architecture.
+;**
+;** Copyright  2012-2018-2020 by Qualcomm Technologies, Incorporated.  All Rights Reserved.
+;**
+;****************************************************************************
+;**
+;**                        EDIT HISTORY FOR MODULE
+;**
+;** $$
+;**
+;** when       who     what, where, why
+;** --------   ---     ------------------------------------------------------
+;** 09/01/2020 rakhi   Removed user dependency
+;** 01/30/2020 rakhi   Added Mannar
+;** 09/19/19   rrawat  Added Agatti
+;** 09/21/18   aus     Add Nicobar
+
+;****************************************************************************
+
+  ; This script is a wrapper for the target specific debug script
+
+  ;============================================================================
+  ; Declare variables used
+  ;============================================================================
+  global &Option  ; Menu Option
+  global &crm_build_path ; CRM build path if you are using script from another build. By Default,It will use the script path as CRM build path.
+  global &sbl1_entry_addr ; Entry address for the image
+  global &platform  ; current device's platform: RUMI or Virtio or SURF
+  global &build_target    ;Target -- Kamorta/Agatti 
+  ;============================================================================
+  ; Get the arguments passed in.
+  ;============================================================================
+  ENTRY %LINE &p
+  &Option=STRing.SCANAndExtract(STRING.UPpeR("&p"), "OPTION=", "")
+  &platform=STRing.SCANAndExtract(STRING.UPpeR("&p"), "PLATFORM=", "")
+  &build_target=STRing.SCANAndExtract(STRING.UPpeR("&p"), "TARGET=", "")
+  &sbl1_entry_addr=STRing.SCANAndExtract(STRING.UPpeR("&p"),"SBL1_ENTRY=", "")
+  &crm_build_path=STRing.SCANAndExtract("&p","BUILD_PATH=","")
+  do boot_debug_common.cmm Soc Loader False   
+  enddo
+
+
+

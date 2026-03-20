@@ -1,0 +1,61 @@
+#/** @file DDRDebugImage.inf
+#
+#  DDR Debug Image
+#  
+#  Copyright (c) 2016 Qualcomm Technologies, Inc.  All Rights Reserved.
+#  Qualcomm Technologies Proprietary and Confidential.
+#
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+#
+# when       who      what, where, why
+# --------   ---      ---------------------------------------------------------
+# 10/24/16   Yps      Clean unused libs
+# 06/24/15   Sng      Initial Revision
+#
+#==============================================================================
+
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DDITarget
+  FILE_GUID                      = 4951F33A-2256-4955-AAC8-B4F7D94D502D
+  MODULE_TYPE                    = USER_DEFINED
+  VERSION_STRING                 = 1.0
+
+[Sources.common]
+  XBLLoader.c
+
+[Sources.Arm]
+  ModuleEntryPoint.asm | RVCT
+
+[Sources.AARCH64]
+  ModuleEntryPoint.S | GCC
+  ModuleEntryPoint.S | RVCT
+
+[BuildOptions.ARM]
+  RVCT:*_*_*_CC_FLAGS = --diag_error=warning
+  RVCT:*_*_*_DLINK_FLAGS = --first=XBLLoader.lib(ModuleEntryPoint) --scatter $(WORKSPACE)/QcomPkg/$(TARGETPKG)/xbl_$(BUILDFLAVOR).scl
+
+[Packages]
+  MdePkg/MdePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  ArmPkg/ArmPkg.dec
+  QcomPkg/QcomPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  PrintLib
+  XBLLoaderLib
+  XBLCommonLib
+  DDITargetLib
+  ClockTargetLib
+  StackCanaryBaseLib
+
+[FixedPcd]
+  gQcomTokenSpaceGuid.PcdBuildType
+
+

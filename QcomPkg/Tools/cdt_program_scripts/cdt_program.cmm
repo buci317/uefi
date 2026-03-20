@@ -1,0 +1,343 @@
+Local &cdt_path
+Local &jtagprogrammer_path
+Local &xml_path
+Local &operation
+Local &storage_type
+Local &source_cdt_filepath
+Local &temp_cdt_path
+Local &cdt_filename
+Local &rawprogram_name
+Local &patch_name
+Local &cdt_patition_num
+Local &cdt_patition_sector_num
+Local &output_message
+Local &cdt_patition_num_index
+
+ENTRY &operation &rawprogram_xml_with_path &jtagprogrammer_path &cdt_path
+;Macro definitions for ufs and emmc 
+&cdt_patition_num_index=0
+
+;Initial  setting is for UFS
+&rawprogram_name=""
+&patch_name=""
+&cdt_patition_num=-1
+&cdt_patition_sector_num=-1
+
+
+;Temporary binary copied from which user input
+&temp_cdt_path="C:/Temp"
+&cdt_filename="cdt.bin"
+
+; Set up the display window
+WINCLEAR
+area.clear
+area.reset
+area.create cdt
+WINPOS 0% 50% 80% 50% 0. 0. W001
+area.view cdt
+
+Main:
+    IF "&operation"==""
+    (
+      GOSUB Main_Menu
+      ENTRY &operation
+    )   
+    ELSE
+    (
+      &operation=string.upr("&operation")
+	  IF ("&operation"!="WRITE")&&("&operation"!="READ")&&("&operation"!="ERASE")
+	  (
+	    print "ERROR:operation &operation is not correct."
+		print "Operation should be WRITE/READ/ERASE."
+		enddo
+	  )
+    )
+	
+	IF "&operation"=="HELP"
+    (
+      GOSUB Usage
+      enddo
+    )
+    
+    IF "&rawprogram_xml_with_path"==""
+	(   
+	  GOSUB Choose_rawprogramxml
+	  
+	)
+	ELSE
+	(
+	  IF OS.FILE("&rawprogram_xml_with_path")==FALSE()
+	  (
+		print "&rawprogram_xml_with_path file doesn't exsit!!!"
+		enddo
+	  )
+	)
+	GOSUB Get_xml_files_name
+    
+    IF ("&operation"=="1")||("&operation"=="WRITE")
+    (
+      &operation="Write"
+      GOSUB Program_cdt
+      print "Write CDT:&source_cdt_filepath on &storage_type successfully!!!"
+    )
+    IF ("&operation"=="2")||("&operation"=="READ")
+	(
+	  GOSUB Read_cdt
+	)
+    IF ("&operation"=="3")||("&operation"=="ERASE")
+    (
+      &cdt_path=OS.PWD()
+      &cdt_path="&cdt_path/zeros_cdt.bin"
+      GOSUB Program_cdt
+      print "Erase CDT on &storage_type successfully!!!"
+    )
+    
+    enddo
+Choose_rawprogramxml:
+    print "Please choose rawprogram xml file:"
+    DIALOG.FILE *.xml
+	ENTRY %LINE &rawprogram_xml_with_path
+	print "&rawprogram_xml_with_path"
+	return
+
+Choose_jtagprogram_path:
+    print "Please choose jtag programer cmm path:"
+	DIALOG.FILE *
+	ENTRY %LINE &jtagprogrammer_path
+	
+Get_patition_and_start_sector_num:
+    IF OS.FILE("&rawprogram_xml_with_path")==FALSE()
+	(
+	  print "ERROR:&rawprogram_xml_with_path does not exist!!!"
+	  enddo
+	)
+	IF STRing.SCAN("&rawprogram_name","rawprogram",0)==-1
+	(
+	  print "rawprogram file name:&rawprogram_name is not correct!!!"
+	  print "rawprogram file name should like:rawprogram3.xml"
+	  enddo
+	)
+    OPEN #1 "&rawprogram_xml_with_path" /Read
+	RePeat
+	(
+	   READ #1 %LINE &code
+	   &code=STRing.Replace("&code","""","",0)
+	   &code=STRing.Replace("&code","</","",0)
+	   &code=STRing.Replace("&code","/>","",0)
+
+	   IF STRing.SCAN("&code","cdt",0)!=-1
+	   ( 
+	     &cdt_patition_num=STRing.SCANAndExtract("&code","physical_partition_number=","0")
+		 &cdt_patition_sector_num=STRing.SCANAndExtract("&code","start_sector=","0")
+		 CLOSE #1
+		 print "cdt patition num is &cdt_patition_num"
+		 print "start sector is &cdt_patition_sector_num"
+		 return 
+	   )
+	)
+	WHILE EOF()==FALSE()
+	CLOSE #1
+    IF &cdt_patition_sector_num==-1
+	(
+      print "ERROR: can't find cdt patition !!!"
+	  enddo
+	)  
+	return
+	
+Get_xml_files_name:
+    &rawprogram_name=OS.FILE.NAME("&rawprogram_xml_with_path")
+	print "rawprogram xml file name is &rawprogram_name"
+	&xml_path=OS.FILE.PATH("&rawprogram_xml_with_path")
+	GOSUB Get_patition_and_start_sector_num
+	&patch_name="patch"+"&cdt_patition_num"+".xml"
+	print "patch xml file name is &patch_name"
+	IF OS.FILE("&xml_path/&patch_name")==FALSE()
+	(
+	  print "ERROR::There is no &patch_name in &xml_path!!!"
+	  enddo
+	)
+	return
+	
+Program_cdt: 
+     GOSUB Copy_cdt_as_cdt_bin
+     ENTRY &temp_cdt_filepath
+     
+     ; Try to program CDT 
+     IF "&jtagprogrammer_path"==""
+       GOSUB Choose_jtagprogram_path
+     
+     IF "&xml_path"==""
+       &xml_path="../../ufs"
+     &raw_xml_argument="xml=&rawprogram_name"
+     &patch_xm_argument="xml=&patch_name"
+     &searchpaths="searchpaths=&xml_path,&temp_cdt_path"
+     ;;print "do jtagprogrammer.cmm LOAD &raw_xml_argument &searchpaths"
+     sys.d
+     sys.u
+     cd.do &jtagprogrammer_path LOAD &raw_xml_argument &searchpaths
+	 ;;print "do jtagprogrammer.cmm PATCH &patch_xm_argument &searchpaths"
+     cd.do &jtagprogrammer_path PATCH &patch_xm_argument &searchpaths
+     
+     &script_path=OS.PPD()
+     cd "&script_path"
+     WINCLEAR
+	 WINPOS 0% 50% 80% 50% 0. 0. W001
+     area.view cdt
+     area.select cdt
+     sys.d
+     return
+
+////////////////////////////////////////////////////
+//                 
+//      Function: Copy_cdt_as_cdt_bin
+//
+//      Description: copy special cdt bianary to common cdt file (cdt.bin)
+
+//
+////////////////////////////////////////////////////
+Copy_cdt_as_cdt_bin:
+    ;;print "cdt path is &cdt_path"
+    IF "&cdt_path"!=""
+    (
+      IF OS.DIR(&cdt_path)==TRUE()
+        DIALOG.FILE "&cdt_path\*.bin"
+    )
+    ELSE
+	(
+	  print "Please choose cdt binary:"
+      DIALOG.FILE "*.bin"
+	)
+   
+    ENTRY %LINE &source_cdt_filepath
+    print "&source_cdt_filepath"
+    IF "&source_cdt_filepath"==""
+    (  
+       IF OS.FILE(&cdt_path)==TRUE()
+     &source_cdt_filepath="&cdt_path"
+    )   
+    
+    IF "&temp_cdt_path"==""
+    (
+      &temp_cdt_path="C:/Temp"
+    )
+    IF !OS.DIR(&temp_cdt_path)
+      mkdir &temp_cdt_path
+    IF OS.FILE("&temp_cdt_path/&cdt_filename")
+      RM "&temp_cdt_path/&cdt_filename"
+    ;;print "&temp_cdt_path/&cdt_filename"
+    copy "&source_cdt_filepath" "&temp_cdt_path/&cdt_filename"
+    RETURN &temp_cdt_path
+ 
+Main_Menu:
+    print "                                    "
+    print "            CDT PROGRAMMER          "
+    print "                                    "
+    print
+    print "  Please type HELP for automation examples"
+    print
+    print "  0: Exit"
+    print "  1: Write CDT"
+    print "  2: Read CDT"
+    print "  3: Erase CDT"
+    print
+    print " Please make a choice: "
+    enter &choice
+    IF "&choice">"3"
+    (  
+      print "option &choice is not supported"
+      print "Please rechoose"
+      GOSUB Main_Menu
+      entry &choice
+    )
+	IF "&choice"=="0"
+    (
+	   print "Exit CDT Programmer!!!"
+	   enddo
+	)
+    return &choice
+  
+Storage_type_Menu:
+    print "  Please choose storage type"
+    print  
+    print "  0: EMMC"
+    print "  1: UFS"
+    print 
+    print " Please make a choice: "
+    enter &choice
+    IF "&choice">"1"
+    (  
+      print "option &choice is not supported"
+      print "Please rechoose"
+      GOSUB Storage_type_Menu
+      entry &choice
+    )
+    return &choice
+;=========================================================
+;     Function to print usage information
+;=========================================================
+Usage:
+    print "##################################################################################################"
+    print "#                                         CDT PROGRAMMER                                         #"
+    print "##################################################################################################"
+    print "Arguments:"
+    print "[NOTE: separate Arguments by space,for Write and Erase options should contain all below arguments]"
+    print "==================================================="
+    print "    Arugment1: Actions for CDT, such as 1/Write , 2/Read, 3/Erase"
+    print "    Arugment2: rawprogram xml with path, patch xml and gpt_xxx.bin binary files also should be contained in this path. such as: \\snowcone\builds676\INTEGRATION\SDM845.LA.1.0-00071-PRESIL.INT-1\common\build\ufs\rawprogram3.xml"
+    print "    Argument3: Jtagprogrammer cmm path, such as: \\snowcone\builds797\INTEGRATION\BOOT.XF.2.0-00112-SDM845LAB-1\boot_images\QcomPkg\SDM845Pkg\Tools\storage\UFS"
+    print "    Argument4: CDT path , it could be a path or path with cdt file. "
+    print "               such as:\\jerry\corebsp_labdata_0002\CDT\SDM845\cdt_program_script\cdt_bin"
+    print "                     or \\jerry\corebsp_labdata_0002\CDT\SDM845\cdt_program_script\cdt_bin\mtp_1.0.bin"
+    print
+    print "Automation examples:"
+    print "==================================================="
+    print "    Erase CDT on UFS"
+    print "        do cdt_program.cmm Erase \\snowcone\builds676\INTEGRATION\SDM845.LA.1.0-00071-PRESIL.INT-1\common\build\ufs\rawprogram3.xml \\snowcone\builds797\INTEGRATION\BOOT.XF.2.0-00112-SDM845LAB-1\boot_images\QcomPkg\SDM845Pkg\Tools\storage\UFS \\jerry\corebsp_labdata_0002\CDT\SDM845\cdt_program_script\cdt_bin"
+    print "    Write CDT on UFS"
+    print "        with CDT directory"
+    print "        do cdt_program.cmm Write \\snowcone\builds676\INTEGRATION\SDM845.LA.1.0-00071-PRESIL.INT-1\common\build\ufs\rawprogram3.xml \\snowcone\builds797\INTEGRATION\BOOT.XF.2.0-00112-SDM845LAB-1\boot_images\QcomPkg\SDM845Pkg\Tools\storage\UFS \\jerry\corebsp_labdata_0002\CDT\SDM845\cdt_program_script\cdt_bin"
+    print "        with absolute cdt path"
+    print "        do cdt_program.cmm Write \\snowcone\builds676\INTEGRATION\SDM845.LA.1.0-00071-PRESIL.INT-1\common\build\ufs\rawprogram3.xml \\snowcone\builds797\INTEGRATION\BOOT.XF.2.0-00112-SDM845LAB-1\boot_images\QcomPkg\SDM845Pkg\Tools\storage\UFS \\jerry\corebsp_labdata_0002\CDT\SDM845\cdt_program_script\cdt_bin\mtp_1.0.bin"
+    print "    Read CDT on UFS"
+    print "        do cdt_program.cmm Read \\snowcone\builds676\INTEGRATION\SDM845.LA.1.0-00071-PRESIL.INT-1\common\build\ufs\rawprogram3.xml \\snowcone\builds797\INTEGRATION\BOOT.XF.2.0-00112-SDM845LAB-1\boot_images\QcomPkg\SDM845Pkg\Tools\storage\UFS" 
+    print
+    print "CDT information please visit go/cdt for more information"
+    print
+    return
+
+Read_cdt:
+    Local &startsector
+    Local &physicalpartition
+    Local &numsectors
+    Local &dumpfile
+    IF !OS.DIR(&temp_cdt_path)
+      mkdir &temp_cdt_path
+    IF OS.FILE("&temp_cdt_path/&cdt_filename")
+     RM "&temp_cdt_path/&cdt_filename"
+    &cdt_bin="&temp_cdt_path/&cdt_filename"
+
+	 sys.d
+     sys.u
+    ; Dump CDT from UFS to a binary file
+    IF "&jtagprogrammer_path"==""
+       GOSUB Choose_jtagprogram_path
+    
+    &startsector="startsector=&cdt_patition_sector_num"
+    &physicalpartition="physicalpartition=&cdt_patition_num"
+    &numsectors="numsectors=1"
+    &dumpfile="dumpfile=&cdt_bin"
+    ;;print "do jtagprogrammer DUMP &startsector &physicalpartition &numsectors &dumpfile"
+    cd.do &jtagprogrammer_path DUMP &startsector &physicalpartition &numsectors &dumpfile
+    &script_path=OS.PPD()
+    cd "&script_path"
+    WINCLEAR
+    area.view cdt
+    area.select cdt
+    ; Get the result from the above calling script
+    ; Parse the CDT binary to get platform ID
+    &parse_cdt="python "+os.ppd()+"/parse_cdt.py &cdt_bin"
+    os.window &parse_cdt
+    
+    print
+    print "Read CDT from &storage_type finished"
+    return

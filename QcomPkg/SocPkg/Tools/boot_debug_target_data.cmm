@@ -1,0 +1,191 @@
+;****************************************************************************
+;**         boot_debug_target_data.cmm
+;**
+;**         This script performs setup for debugging target on secboot 3.0 Architecture.
+;**
+;** Copyright  2014 - 2017 by Qualcomm Technologies, Incorporated.  All Rights Reserved.
+;**
+;****************************************************************************
+;**
+;**                        EDIT HISTORY FOR MODULE
+;**
+;**
+;** when       who     what, where, why
+;** --------   ---     ------------------------------------------------------
+;** 04/29/2020 rakhi    Added sbl1_entry
+;** 04/20/17   kedara   Added shared imem defines
+;** 05/09/16   digant  Increased the sbl1_entry_time and sbl1_dload_entry_time
+;** 04/12/16   kedara  Update for 8998
+;** 01/06/16   kedara  Update dload cookie logic
+;** 07/08/15   ck      Increased sbl1_log_timeout to 30 seconds due to DDR training
+;** 06/24/15   as      Add boot timing numbers.
+;** 02/20/15   kedara  Updates to change dload cookie address based on chip version.
+;** 02/19/15   kedara  Updated for msm8996
+;** 03/25/14   ck      Updated for Bear family
+;** 08/07/12   jz      ported from target's boot_debug to make it shared
+
+;****************************************************************************
+
+;****************************************************************************
+;  CMM script variables
+;****************************************************************************
+
+global &sbl1_entry
+global &sbl1_ramdump_entry
+global &shared_imem_base
+global &boot_dload_enable_value
+global &boot_logger_loop_magic_num
+global &shared_imem_boot_etb_addr
+global &boot_dload_boot_misc_detect_addr
+global &boot_debug_cookie_addr
+global &boot_debug_cookie_val
+global &shared_imem_magic_num
+global &shared_imem_version_value
+global &shared_imem_reset_val
+global &boot_shared_imem_size
+global &shared_imem_version_addr
+global &shared_imem_boot_magic_num_addr
+
+
+
+global &sbl1dir              ; Location of SBL1 ELF file
+global &xblramdumpdir        ; Location of XBL RamDump ELF file
+global &qseesuffix           ; Location of QSEE ELF file after QSEEBuildPath
+global &bootdloadcheck       ; api that checks dload cookie
+global &initial_mem_map_init
+global &xblramdumpentry      ; Entry point to ram dump image
+global &xblend               ; Last api called in XBL loader
+global &boot_error_handler   ;Error handler in boot
+global &xbl_sync_error       ; Sync error handler
+global &xbl_system_error     ; System error handler
+global &search_region        ; Region of 10KB to search dll path
+
+
+
+
+
+
+global &YorN            ; Get answer from User
+global &is_boot_test    ; option whether to dump log messages to jtag terminal.
+                        ; term view NOT shown while logging boot times. used only
+                        ; during boot_test.
+
+global &qfrom_script_exists  ; Flag to track presence of qfprom test framework script.
+global &is_cmd_line          ; run script in command line mode, for automated tests.
+
+;External Script Files
+global &set_target_specific_api   
+global &qfprom_test_framework    ; Script that contains Qfprom test framework invocation logic
+global &boot_log_script
+
+;Main Control function of each section of code and other important stop points
+global &sbl1_main_ctl ; Main Control for SBL1
+
+;Timeout variable
+global &brkpt_timeout
+
+
+
+;global variable for intercom name and apps core reset function
+global &apcs_start_address_reg
+global &rpmview_temp_apps_start_address
+global &appview_temp_apps_start_address
+global &pbl_bring_apps_out_of_reset_func
+global &apps_reset_handler_addr
+global &APPS_CORE0_T32
+
+;global variable for boot timing
+global &sbl1_log_timeout
+global &sbl1_log_timeout_post_reset
+global &sbl1_entry_time
+global &sbl1_entry_time_post_reset
+global &sbl1_dload_entry_time
+global &sbl1_dload_entry_time_post_reset
+global &sbl1_exit_time
+global &sbl1_exit_time_post_reset
+
+local &tcsr_soc_hw_version_reg
+local &tcsr_soc_hw_version_major_version
+local &tcsr_soc_hw_version_device_number
+
+;Intercom port number for APPS core 0
+&APPS_CORE0_T32="localhost:10001."
+
+;Bear family uses ocimem as shared imem
+&shared_imem_base=0x0C125000
+
+;Default Entry point 
+&sbl1_entry=0xc2257A8
+&sbl1_ramdump_entry=0x45e35000
+
+&shared_imem_magic_num=0xC1F8DB40
+&shared_imem_version_value=0x00000002
+&boot_logger_loop_magic_num=0xD1C2B3A3
+&shared_imem_reset_val=0xFFFFFFFF
+
+;boot shared imem size of 200 bytes
+&boot_shared_imem_size=0x0c7
+
+;dload is now a bit in the BOOT_MISC_DETECT register for v3 onwards
+&boot_dload_enable_value=0x10
+&boot_dload_boot_misc_detect_addr=0x003D3000
+
+;boot shared imem magic num location
+&shared_imem_boot_magic_num_addr=&shared_imem_base
+
+;boot shared imem version location
+&shared_imem_version_addr=&shared_imem_base+4
+
+;boot shared imem etb pointer location
+&shared_imem_boot_etb_addr=&shared_imem_base+8
+
+;sbl1 debug cookie address and value, it's always in ocimem
+&boot_debug_cookie_addr=&shared_imem_base+944
+&boot_debug_cookie_val=0x53444247
+
+;sbl1 boot times
+&sbl1_log_timeout=30.s
+&sbl1_log_timeout_post_reset=0.s
+&sbl1_entry_time=10.s
+&sbl1_entry_time_post_reset=0.s
+&sbl1_dload_entry_time=10.s
+&sbl1_dload_entry_time_post_reset=0.s
+&sbl1_exit_time=15.s
+&sbl1_exit_time_post_reset=0.s
+
+;============================================================================
+; Set up some defaults for some variables
+;============================================================================
+;set Directories
+&sbl1dir="QcomPkg/XBLLoader/XBLLoader/DEBUG"
+&qseesuffix="trustzone_images/ssg/bsp/qsee_with_test/build"
+&xblramdumpdir="QcomPkg/SocPkg/Library/XBLRamDumpLib/XBLRamDumpLib/DEBUG"
+
+;Scripts
+;&target_script_path
+
+&set_target_specific_api="boot_debug_target_api.cmm"
+&qfprom_test_framework="boot_qfprom_test.cmm"
+&ddr_test_framework="boot_ddr_test.cmm"
+&boot_log_script="boot_log.cmm"
+
+;Important stop points
+&sbl1_main_ctl="sbl1_main_ctl"
+&boot_log_dump="boot_log_dump"
+&boot_debug_cookie_sbl1_ptr="boot_debug_cookie_ptr"
+;Default Value
+&YorN="N"
+&is_boot_test=0
+&qfrom_script_exists=0
+&is_cmd_line=0  ; 0: user interactive 1: commandline/auto mode
+&brkpt_timeout=60.
+&bootdloadcheck="boot_dload_check"
+&initial_mem_map_init="sbl1_populate_initial_mem_map"
+&xblramdumpentry="XBLRamDumpMain"
+&xblend="boot_log_forever_loop_check"
+&boot_error_handler="boot_error_handler"
+&xbl_sync_error="sbl1_cspx_sync" 
+&xbl_system_error="sbl1_cspx_serror" 
+&search_region=2800
+
+

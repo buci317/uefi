@@ -1,0 +1,451 @@
+#ifndef __HWIO_GCC_SDCC_H__
+#define __HWIO_GCC_SDCC_H__
+/*
+===========================================================================
+*/
+/**
+  @file hwio_gcc_sdcc.h
+  @brief Auto-generated HWIO interface include file.
+
+  Reference chip release:
+    QM2xx (Agatti) [agatti_v1.0_p3q1r32]
+ 
+  This file contains HWIO register definitions for the following modules:
+    GCC_CLK_CTL_REG
+
+  'Include' filters applied: SDCC[GCC_CLK_CTL_REG] 
+
+  Generation parameters: 
+  { 'filename': 'hwio_gcc_sdcc.h',
+    'module-filter-exclude': {},
+    'module-filter-include': {'GCC_CLK_CTL_REG': ['SDCC']},
+    'modules': ['GCC_CLK_CTL_REG']}
+*/
+/*
+  ===========================================================================
+
+  Copyright (c) 2019 Qualcomm Technologies, Inc.
+  All Rights Reserved.
+  Confidential and Proprietary - Qualcomm Technologies, Inc.
+
+  Export of this technology or software is regulated by the U.S. Government.
+  Diversion contrary to U.S. law prohibited.
+
+  All ideas, data and information contained in or disclosed by
+  this document are confidential and proprietary information of
+  Qualcomm Technologies, Inc. and all rights therein are expressly reserved.
+  By accepting this material the recipient agrees that this material
+  and the information contained therein are held in confidence and in
+  trust and will not be used, copied, reproduced in whole or in part,
+  nor its contents revealed in any manner to others without the express
+  written permission of Qualcomm Technologies, Inc.
+
+  ===========================================================================
+
+  $Header: //components/rel/boot.xf/4.1/QcomPkg/SocPkg/AgattiPkg/Settings/SDCC/inc/hwio_gcc_sdcc.h#2 $
+  $DateTime: 2019/10/09 02:25:35 $
+  $Author: pwbldsvc $
+
+  ===========================================================================
+*/
+
+/*----------------------------------------------------------------------------
+ * MODULE: GCC_CLK_CTL_REG
+ *--------------------------------------------------------------------------*/
+
+#define GCC_CLK_CTL_REG_REG_BASE                                                                   (CLK_CTL_BASE      + 0x00000000)
+#define GCC_CLK_CTL_REG_REG_BASE_SIZE                                                              0x1f0000
+#define GCC_CLK_CTL_REG_REG_BASE_USED                                                              0xc7000
+
+#define HWIO_GCC_SDCC2_BCR_ADDR                                                                    (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e000)
+#define HWIO_GCC_SDCC2_BCR_RMSK                                                                           0x1
+#define HWIO_GCC_SDCC2_BCR_IN          \
+        in_dword(HWIO_GCC_SDCC2_BCR_ADDR)
+#define HWIO_GCC_SDCC2_BCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_BCR_ADDR, m)
+#define HWIO_GCC_SDCC2_BCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_BCR_ADDR,v)
+#define HWIO_GCC_SDCC2_BCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_BCR_ADDR,m,v,HWIO_GCC_SDCC2_BCR_IN)
+#define HWIO_GCC_SDCC2_BCR_BLK_ARES_BMSK                                                                  0x1
+#define HWIO_GCC_SDCC2_BCR_BLK_ARES_SHFT                                                                  0x0
+
+#define HWIO_GCC_SDCC2_APPS_CBCR_ADDR                                                              (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e004)
+#define HWIO_GCC_SDCC2_APPS_CBCR_RMSK                                                              0x81c07ffd
+#define HWIO_GCC_SDCC2_APPS_CBCR_IN          \
+        in_dword(HWIO_GCC_SDCC2_APPS_CBCR_ADDR)
+#define HWIO_GCC_SDCC2_APPS_CBCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_APPS_CBCR_ADDR, m)
+#define HWIO_GCC_SDCC2_APPS_CBCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_APPS_CBCR_ADDR,v)
+#define HWIO_GCC_SDCC2_APPS_CBCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_APPS_CBCR_ADDR,m,v,HWIO_GCC_SDCC2_APPS_CBCR_IN)
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_OFF_BMSK                                                      0x80000000
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_OFF_SHFT                                                            0x1f
+#define HWIO_GCC_SDCC2_APPS_CBCR_IGNORE_ALL_ARES_BMSK                                               0x1000000
+#define HWIO_GCC_SDCC2_APPS_CBCR_IGNORE_ALL_ARES_SHFT                                                    0x18
+#define HWIO_GCC_SDCC2_APPS_CBCR_IGNORE_ALL_CLK_DIS_BMSK                                             0x800000
+#define HWIO_GCC_SDCC2_APPS_CBCR_IGNORE_ALL_CLK_DIS_SHFT                                                 0x17
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_DIS_BMSK                                                        0x400000
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_DIS_SHFT                                                            0x16
+#define HWIO_GCC_SDCC2_APPS_CBCR_FORCE_MEM_CORE_ON_BMSK                                                0x4000
+#define HWIO_GCC_SDCC2_APPS_CBCR_FORCE_MEM_CORE_ON_SHFT                                                   0xe
+#define HWIO_GCC_SDCC2_APPS_CBCR_FORCE_MEM_PERIPH_ON_BMSK                                              0x2000
+#define HWIO_GCC_SDCC2_APPS_CBCR_FORCE_MEM_PERIPH_ON_SHFT                                                 0xd
+#define HWIO_GCC_SDCC2_APPS_CBCR_FORCE_MEM_PERIPH_OFF_BMSK                                             0x1000
+#define HWIO_GCC_SDCC2_APPS_CBCR_FORCE_MEM_PERIPH_OFF_SHFT                                                0xc
+#define HWIO_GCC_SDCC2_APPS_CBCR_WAKEUP_BMSK                                                            0xf00
+#define HWIO_GCC_SDCC2_APPS_CBCR_WAKEUP_SHFT                                                              0x8
+#define HWIO_GCC_SDCC2_APPS_CBCR_SLEEP_BMSK                                                              0xf0
+#define HWIO_GCC_SDCC2_APPS_CBCR_SLEEP_SHFT                                                               0x4
+#define HWIO_GCC_SDCC2_APPS_CBCR_SW_ONLY_EN_BMSK                                                          0x8
+#define HWIO_GCC_SDCC2_APPS_CBCR_SW_ONLY_EN_SHFT                                                          0x3
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_ARES_BMSK                                                            0x4
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_ARES_SHFT                                                            0x2
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_ENABLE_BMSK                                                          0x1
+#define HWIO_GCC_SDCC2_APPS_CBCR_CLK_ENABLE_SHFT                                                          0x0
+
+#define HWIO_GCC_SDCC2_AHB_CBCR_ADDR                                                               (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e008)
+#define HWIO_GCC_SDCC2_AHB_CBCR_RMSK                                                               0x81d0000d
+#define HWIO_GCC_SDCC2_AHB_CBCR_IN          \
+        in_dword(HWIO_GCC_SDCC2_AHB_CBCR_ADDR)
+#define HWIO_GCC_SDCC2_AHB_CBCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_AHB_CBCR_ADDR, m)
+#define HWIO_GCC_SDCC2_AHB_CBCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_AHB_CBCR_ADDR,v)
+#define HWIO_GCC_SDCC2_AHB_CBCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_AHB_CBCR_ADDR,m,v,HWIO_GCC_SDCC2_AHB_CBCR_IN)
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_OFF_BMSK                                                       0x80000000
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_OFF_SHFT                                                             0x1f
+#define HWIO_GCC_SDCC2_AHB_CBCR_IGNORE_ALL_ARES_BMSK                                                0x1000000
+#define HWIO_GCC_SDCC2_AHB_CBCR_IGNORE_ALL_ARES_SHFT                                                     0x18
+#define HWIO_GCC_SDCC2_AHB_CBCR_IGNORE_ALL_CLK_DIS_BMSK                                              0x800000
+#define HWIO_GCC_SDCC2_AHB_CBCR_IGNORE_ALL_CLK_DIS_SHFT                                                  0x17
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_DIS_BMSK                                                         0x400000
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_DIS_SHFT                                                             0x16
+#define HWIO_GCC_SDCC2_AHB_CBCR_IGNORE_RPMH_CLK_DIS_BMSK                                             0x100000
+#define HWIO_GCC_SDCC2_AHB_CBCR_IGNORE_RPMH_CLK_DIS_SHFT                                                 0x14
+#define HWIO_GCC_SDCC2_AHB_CBCR_SW_ONLY_EN_BMSK                                                           0x8
+#define HWIO_GCC_SDCC2_AHB_CBCR_SW_ONLY_EN_SHFT                                                           0x3
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_ARES_BMSK                                                             0x4
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_ARES_SHFT                                                             0x2
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_ENABLE_BMSK                                                           0x1
+#define HWIO_GCC_SDCC2_AHB_CBCR_CLK_ENABLE_SHFT                                                           0x0
+
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_ADDR                                                          (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e00c)
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_RMSK                                                          0x800000f3
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_IN          \
+        in_dword(HWIO_GCC_SDCC2_APPS_CMD_RCGR_ADDR)
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_APPS_CMD_RCGR_ADDR, m)
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_APPS_CMD_RCGR_ADDR,v)
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_APPS_CMD_RCGR_ADDR,m,v,HWIO_GCC_SDCC2_APPS_CMD_RCGR_IN)
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_ROOT_OFF_BMSK                                                 0x80000000
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_ROOT_OFF_SHFT                                                       0x1f
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_D_BMSK                                                        0x80
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_D_SHFT                                                         0x7
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_N_BMSK                                                        0x40
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_N_SHFT                                                         0x6
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_M_BMSK                                                        0x20
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_M_SHFT                                                         0x5
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_CFG_RCGR_BMSK                                                 0x10
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_DIRTY_CFG_RCGR_SHFT                                                  0x4
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_ROOT_EN_BMSK                                                         0x2
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_ROOT_EN_SHFT                                                         0x1
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_UPDATE_BMSK                                                          0x1
+#define HWIO_GCC_SDCC2_APPS_CMD_RCGR_UPDATE_SHFT                                                          0x0
+
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_ADDR                                                          (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e010)
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_RMSK                                                            0x10371f
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_IN          \
+        in_dword(HWIO_GCC_SDCC2_APPS_CFG_RCGR_ADDR)
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_APPS_CFG_RCGR_ADDR, m)
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_APPS_CFG_RCGR_ADDR,v)
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_APPS_CFG_RCGR_ADDR,m,v,HWIO_GCC_SDCC2_APPS_CFG_RCGR_IN)
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_HW_CLK_CONTROL_BMSK                                             0x100000
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_HW_CLK_CONTROL_SHFT                                                 0x14
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_MODE_BMSK                                                         0x3000
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_MODE_SHFT                                                            0xc
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_SRC_SEL_BMSK                                                       0x700
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_SRC_SEL_SHFT                                                         0x8
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_SRC_DIV_BMSK                                                        0x1f
+#define HWIO_GCC_SDCC2_APPS_CFG_RCGR_SRC_DIV_SHFT                                                         0x0
+
+#define HWIO_GCC_SDCC2_APPS_M_ADDR                                                                 (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e014)
+#define HWIO_GCC_SDCC2_APPS_M_RMSK                                                                       0xff
+#define HWIO_GCC_SDCC2_APPS_M_IN          \
+        in_dword(HWIO_GCC_SDCC2_APPS_M_ADDR)
+#define HWIO_GCC_SDCC2_APPS_M_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_APPS_M_ADDR, m)
+#define HWIO_GCC_SDCC2_APPS_M_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_APPS_M_ADDR,v)
+#define HWIO_GCC_SDCC2_APPS_M_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_APPS_M_ADDR,m,v,HWIO_GCC_SDCC2_APPS_M_IN)
+#define HWIO_GCC_SDCC2_APPS_M_M_BMSK                                                                     0xff
+#define HWIO_GCC_SDCC2_APPS_M_M_SHFT                                                                      0x0
+
+#define HWIO_GCC_SDCC2_APPS_N_ADDR                                                                 (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e018)
+#define HWIO_GCC_SDCC2_APPS_N_RMSK                                                                       0xff
+#define HWIO_GCC_SDCC2_APPS_N_IN          \
+        in_dword(HWIO_GCC_SDCC2_APPS_N_ADDR)
+#define HWIO_GCC_SDCC2_APPS_N_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_APPS_N_ADDR, m)
+#define HWIO_GCC_SDCC2_APPS_N_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_APPS_N_ADDR,v)
+#define HWIO_GCC_SDCC2_APPS_N_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_APPS_N_ADDR,m,v,HWIO_GCC_SDCC2_APPS_N_IN)
+#define HWIO_GCC_SDCC2_APPS_N_NOT_N_MINUS_M_BMSK                                                         0xff
+#define HWIO_GCC_SDCC2_APPS_N_NOT_N_MINUS_M_SHFT                                                          0x0
+
+#define HWIO_GCC_SDCC2_APPS_D_ADDR                                                                 (GCC_CLK_CTL_REG_REG_BASE      + 0x0001e01c)
+#define HWIO_GCC_SDCC2_APPS_D_RMSK                                                                       0xff
+#define HWIO_GCC_SDCC2_APPS_D_IN          \
+        in_dword(HWIO_GCC_SDCC2_APPS_D_ADDR)
+#define HWIO_GCC_SDCC2_APPS_D_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC2_APPS_D_ADDR, m)
+#define HWIO_GCC_SDCC2_APPS_D_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC2_APPS_D_ADDR,v)
+#define HWIO_GCC_SDCC2_APPS_D_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC2_APPS_D_ADDR,m,v,HWIO_GCC_SDCC2_APPS_D_IN)
+#define HWIO_GCC_SDCC2_APPS_D_NOT_2D_BMSK                                                                0xff
+#define HWIO_GCC_SDCC2_APPS_D_NOT_2D_SHFT                                                                 0x0
+
+#define HWIO_GCC_SDCC1_BCR_ADDR                                                                    (GCC_CLK_CTL_REG_REG_BASE      + 0x00038000)
+#define HWIO_GCC_SDCC1_BCR_RMSK                                                                           0x1
+#define HWIO_GCC_SDCC1_BCR_IN          \
+        in_dword(HWIO_GCC_SDCC1_BCR_ADDR)
+#define HWIO_GCC_SDCC1_BCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_BCR_ADDR, m)
+#define HWIO_GCC_SDCC1_BCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_BCR_ADDR,v)
+#define HWIO_GCC_SDCC1_BCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_BCR_ADDR,m,v,HWIO_GCC_SDCC1_BCR_IN)
+#define HWIO_GCC_SDCC1_BCR_BLK_ARES_BMSK                                                                  0x1
+#define HWIO_GCC_SDCC1_BCR_BLK_ARES_SHFT                                                                  0x0
+
+#define HWIO_GCC_SDCC1_APPS_CBCR_ADDR                                                              (GCC_CLK_CTL_REG_REG_BASE      + 0x00038004)
+#define HWIO_GCC_SDCC1_APPS_CBCR_RMSK                                                              0x81c07ffd
+#define HWIO_GCC_SDCC1_APPS_CBCR_IN          \
+        in_dword(HWIO_GCC_SDCC1_APPS_CBCR_ADDR)
+#define HWIO_GCC_SDCC1_APPS_CBCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_APPS_CBCR_ADDR, m)
+#define HWIO_GCC_SDCC1_APPS_CBCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_APPS_CBCR_ADDR,v)
+#define HWIO_GCC_SDCC1_APPS_CBCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_APPS_CBCR_ADDR,m,v,HWIO_GCC_SDCC1_APPS_CBCR_IN)
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_OFF_BMSK                                                      0x80000000
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_OFF_SHFT                                                            0x1f
+#define HWIO_GCC_SDCC1_APPS_CBCR_IGNORE_ALL_ARES_BMSK                                               0x1000000
+#define HWIO_GCC_SDCC1_APPS_CBCR_IGNORE_ALL_ARES_SHFT                                                    0x18
+#define HWIO_GCC_SDCC1_APPS_CBCR_IGNORE_ALL_CLK_DIS_BMSK                                             0x800000
+#define HWIO_GCC_SDCC1_APPS_CBCR_IGNORE_ALL_CLK_DIS_SHFT                                                 0x17
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_DIS_BMSK                                                        0x400000
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_DIS_SHFT                                                            0x16
+#define HWIO_GCC_SDCC1_APPS_CBCR_FORCE_MEM_CORE_ON_BMSK                                                0x4000
+#define HWIO_GCC_SDCC1_APPS_CBCR_FORCE_MEM_CORE_ON_SHFT                                                   0xe
+#define HWIO_GCC_SDCC1_APPS_CBCR_FORCE_MEM_PERIPH_ON_BMSK                                              0x2000
+#define HWIO_GCC_SDCC1_APPS_CBCR_FORCE_MEM_PERIPH_ON_SHFT                                                 0xd
+#define HWIO_GCC_SDCC1_APPS_CBCR_FORCE_MEM_PERIPH_OFF_BMSK                                             0x1000
+#define HWIO_GCC_SDCC1_APPS_CBCR_FORCE_MEM_PERIPH_OFF_SHFT                                                0xc
+#define HWIO_GCC_SDCC1_APPS_CBCR_WAKEUP_BMSK                                                            0xf00
+#define HWIO_GCC_SDCC1_APPS_CBCR_WAKEUP_SHFT                                                              0x8
+#define HWIO_GCC_SDCC1_APPS_CBCR_SLEEP_BMSK                                                              0xf0
+#define HWIO_GCC_SDCC1_APPS_CBCR_SLEEP_SHFT                                                               0x4
+#define HWIO_GCC_SDCC1_APPS_CBCR_SW_ONLY_EN_BMSK                                                          0x8
+#define HWIO_GCC_SDCC1_APPS_CBCR_SW_ONLY_EN_SHFT                                                          0x3
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_ARES_BMSK                                                            0x4
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_ARES_SHFT                                                            0x2
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_ENABLE_BMSK                                                          0x1
+#define HWIO_GCC_SDCC1_APPS_CBCR_CLK_ENABLE_SHFT                                                          0x0
+
+#define HWIO_GCC_SDCC1_AHB_CBCR_ADDR                                                               (GCC_CLK_CTL_REG_REG_BASE      + 0x00038008)
+#define HWIO_GCC_SDCC1_AHB_CBCR_RMSK                                                               0x81d0000d
+#define HWIO_GCC_SDCC1_AHB_CBCR_IN          \
+        in_dword(HWIO_GCC_SDCC1_AHB_CBCR_ADDR)
+#define HWIO_GCC_SDCC1_AHB_CBCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_AHB_CBCR_ADDR, m)
+#define HWIO_GCC_SDCC1_AHB_CBCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_AHB_CBCR_ADDR,v)
+#define HWIO_GCC_SDCC1_AHB_CBCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_AHB_CBCR_ADDR,m,v,HWIO_GCC_SDCC1_AHB_CBCR_IN)
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_OFF_BMSK                                                       0x80000000
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_OFF_SHFT                                                             0x1f
+#define HWIO_GCC_SDCC1_AHB_CBCR_IGNORE_ALL_ARES_BMSK                                                0x1000000
+#define HWIO_GCC_SDCC1_AHB_CBCR_IGNORE_ALL_ARES_SHFT                                                     0x18
+#define HWIO_GCC_SDCC1_AHB_CBCR_IGNORE_ALL_CLK_DIS_BMSK                                              0x800000
+#define HWIO_GCC_SDCC1_AHB_CBCR_IGNORE_ALL_CLK_DIS_SHFT                                                  0x17
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_DIS_BMSK                                                         0x400000
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_DIS_SHFT                                                             0x16
+#define HWIO_GCC_SDCC1_AHB_CBCR_IGNORE_RPMH_CLK_DIS_BMSK                                             0x100000
+#define HWIO_GCC_SDCC1_AHB_CBCR_IGNORE_RPMH_CLK_DIS_SHFT                                                 0x14
+#define HWIO_GCC_SDCC1_AHB_CBCR_SW_ONLY_EN_BMSK                                                           0x8
+#define HWIO_GCC_SDCC1_AHB_CBCR_SW_ONLY_EN_SHFT                                                           0x3
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_ARES_BMSK                                                             0x4
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_ARES_SHFT                                                             0x2
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_ENABLE_BMSK                                                           0x1
+#define HWIO_GCC_SDCC1_AHB_CBCR_CLK_ENABLE_SHFT                                                           0x0
+
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_ADDR                                                          (GCC_CLK_CTL_REG_REG_BASE      + 0x0003800c)
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_RMSK                                                          0x81c07fff
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_IN          \
+        in_dword(HWIO_GCC_SDCC1_ICE_CORE_CBCR_ADDR)
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_ICE_CORE_CBCR_ADDR, m)
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_ICE_CORE_CBCR_ADDR,v)
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_ICE_CORE_CBCR_ADDR,m,v,HWIO_GCC_SDCC1_ICE_CORE_CBCR_IN)
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_OFF_BMSK                                                  0x80000000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_OFF_SHFT                                                        0x1f
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_IGNORE_ALL_ARES_BMSK                                           0x1000000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_IGNORE_ALL_ARES_SHFT                                                0x18
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_IGNORE_ALL_CLK_DIS_BMSK                                         0x800000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_IGNORE_ALL_CLK_DIS_SHFT                                             0x17
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_DIS_BMSK                                                    0x400000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_DIS_SHFT                                                        0x16
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_FORCE_MEM_CORE_ON_BMSK                                            0x4000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_FORCE_MEM_CORE_ON_SHFT                                               0xe
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_FORCE_MEM_PERIPH_ON_BMSK                                          0x2000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_FORCE_MEM_PERIPH_ON_SHFT                                             0xd
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_FORCE_MEM_PERIPH_OFF_BMSK                                         0x1000
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_FORCE_MEM_PERIPH_OFF_SHFT                                            0xc
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_WAKEUP_BMSK                                                        0xf00
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_WAKEUP_SHFT                                                          0x8
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_SLEEP_BMSK                                                          0xf0
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_SLEEP_SHFT                                                           0x4
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_SW_ONLY_EN_BMSK                                                      0x8
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_SW_ONLY_EN_SHFT                                                      0x3
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_ARES_BMSK                                                        0x4
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_ARES_SHFT                                                        0x2
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_HW_CTL_BMSK                                                          0x2
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_HW_CTL_SHFT                                                          0x1
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_ENABLE_BMSK                                                      0x1
+#define HWIO_GCC_SDCC1_ICE_CORE_CBCR_CLK_ENABLE_SHFT                                                      0x0
+
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ADDR                                                      (GCC_CLK_CTL_REG_REG_BASE      + 0x00038010)
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_RMSK                                                      0x80000013
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_IN          \
+        in_dword(HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ADDR)
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ADDR, m)
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ADDR,v)
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ADDR,m,v,HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_IN)
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ROOT_OFF_BMSK                                             0x80000000
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ROOT_OFF_SHFT                                                   0x1f
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_DIRTY_CFG_RCGR_BMSK                                             0x10
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_DIRTY_CFG_RCGR_SHFT                                              0x4
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ROOT_EN_BMSK                                                     0x2
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_ROOT_EN_SHFT                                                     0x1
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_UPDATE_BMSK                                                      0x1
+#define HWIO_GCC_SDCC1_ICE_CORE_CMD_RCGR_UPDATE_SHFT                                                      0x0
+
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_ADDR                                                      (GCC_CLK_CTL_REG_REG_BASE      + 0x00038014)
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_RMSK                                                        0x11071f
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_IN          \
+        in_dword(HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_ADDR)
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_ADDR, m)
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_ADDR,v)
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_ADDR,m,v,HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_IN)
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_HW_CLK_CONTROL_BMSK                                         0x100000
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_HW_CLK_CONTROL_SHFT                                             0x14
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_RCGLITE_DISABLE_BMSK                                         0x10000
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_RCGLITE_DISABLE_SHFT                                            0x10
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_SRC_SEL_BMSK                                                   0x700
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_SRC_SEL_SHFT                                                     0x8
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_SRC_DIV_BMSK                                                    0x1f
+#define HWIO_GCC_SDCC1_ICE_CORE_CFG_RCGR_SRC_DIV_SHFT                                                     0x0
+
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_ADDR                                                          (GCC_CLK_CTL_REG_REG_BASE      + 0x00038028)
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_RMSK                                                          0x800000f3
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_IN          \
+        in_dword(HWIO_GCC_SDCC1_APPS_CMD_RCGR_ADDR)
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_APPS_CMD_RCGR_ADDR, m)
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_APPS_CMD_RCGR_ADDR,v)
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_APPS_CMD_RCGR_ADDR,m,v,HWIO_GCC_SDCC1_APPS_CMD_RCGR_IN)
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_ROOT_OFF_BMSK                                                 0x80000000
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_ROOT_OFF_SHFT                                                       0x1f
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_D_BMSK                                                        0x80
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_D_SHFT                                                         0x7
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_N_BMSK                                                        0x40
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_N_SHFT                                                         0x6
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_M_BMSK                                                        0x20
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_M_SHFT                                                         0x5
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_CFG_RCGR_BMSK                                                 0x10
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_DIRTY_CFG_RCGR_SHFT                                                  0x4
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_ROOT_EN_BMSK                                                         0x2
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_ROOT_EN_SHFT                                                         0x1
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_UPDATE_BMSK                                                          0x1
+#define HWIO_GCC_SDCC1_APPS_CMD_RCGR_UPDATE_SHFT                                                          0x0
+
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_ADDR                                                          (GCC_CLK_CTL_REG_REG_BASE      + 0x0003802c)
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_RMSK                                                            0x10371f
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_IN          \
+        in_dword(HWIO_GCC_SDCC1_APPS_CFG_RCGR_ADDR)
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_APPS_CFG_RCGR_ADDR, m)
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_APPS_CFG_RCGR_ADDR,v)
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_APPS_CFG_RCGR_ADDR,m,v,HWIO_GCC_SDCC1_APPS_CFG_RCGR_IN)
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_HW_CLK_CONTROL_BMSK                                             0x100000
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_HW_CLK_CONTROL_SHFT                                                 0x14
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_MODE_BMSK                                                         0x3000
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_MODE_SHFT                                                            0xc
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_SRC_SEL_BMSK                                                       0x700
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_SRC_SEL_SHFT                                                         0x8
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_SRC_DIV_BMSK                                                        0x1f
+#define HWIO_GCC_SDCC1_APPS_CFG_RCGR_SRC_DIV_SHFT                                                         0x0
+
+#define HWIO_GCC_SDCC1_APPS_M_ADDR                                                                 (GCC_CLK_CTL_REG_REG_BASE      + 0x00038030)
+#define HWIO_GCC_SDCC1_APPS_M_RMSK                                                                       0xff
+#define HWIO_GCC_SDCC1_APPS_M_IN          \
+        in_dword(HWIO_GCC_SDCC1_APPS_M_ADDR)
+#define HWIO_GCC_SDCC1_APPS_M_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_APPS_M_ADDR, m)
+#define HWIO_GCC_SDCC1_APPS_M_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_APPS_M_ADDR,v)
+#define HWIO_GCC_SDCC1_APPS_M_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_APPS_M_ADDR,m,v,HWIO_GCC_SDCC1_APPS_M_IN)
+#define HWIO_GCC_SDCC1_APPS_M_M_BMSK                                                                     0xff
+#define HWIO_GCC_SDCC1_APPS_M_M_SHFT                                                                      0x0
+
+#define HWIO_GCC_SDCC1_APPS_N_ADDR                                                                 (GCC_CLK_CTL_REG_REG_BASE      + 0x00038034)
+#define HWIO_GCC_SDCC1_APPS_N_RMSK                                                                       0xff
+#define HWIO_GCC_SDCC1_APPS_N_IN          \
+        in_dword(HWIO_GCC_SDCC1_APPS_N_ADDR)
+#define HWIO_GCC_SDCC1_APPS_N_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_APPS_N_ADDR, m)
+#define HWIO_GCC_SDCC1_APPS_N_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_APPS_N_ADDR,v)
+#define HWIO_GCC_SDCC1_APPS_N_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_APPS_N_ADDR,m,v,HWIO_GCC_SDCC1_APPS_N_IN)
+#define HWIO_GCC_SDCC1_APPS_N_NOT_N_MINUS_M_BMSK                                                         0xff
+#define HWIO_GCC_SDCC1_APPS_N_NOT_N_MINUS_M_SHFT                                                          0x0
+
+#define HWIO_GCC_SDCC1_APPS_D_ADDR                                                                 (GCC_CLK_CTL_REG_REG_BASE      + 0x00038038)
+#define HWIO_GCC_SDCC1_APPS_D_RMSK                                                                       0xff
+#define HWIO_GCC_SDCC1_APPS_D_IN          \
+        in_dword(HWIO_GCC_SDCC1_APPS_D_ADDR)
+#define HWIO_GCC_SDCC1_APPS_D_INM(m)      \
+        in_dword_masked(HWIO_GCC_SDCC1_APPS_D_ADDR, m)
+#define HWIO_GCC_SDCC1_APPS_D_OUT(v)      \
+        out_dword(HWIO_GCC_SDCC1_APPS_D_ADDR,v)
+#define HWIO_GCC_SDCC1_APPS_D_OUTM(m,v) \
+        out_dword_masked_ns(HWIO_GCC_SDCC1_APPS_D_ADDR,m,v,HWIO_GCC_SDCC1_APPS_D_IN)
+#define HWIO_GCC_SDCC1_APPS_D_NOT_2D_BMSK                                                                0xff
+#define HWIO_GCC_SDCC1_APPS_D_NOT_2D_SHFT                                                                 0x0
+
+#endif /* __HWIO_GCC_SDCC_H__ */

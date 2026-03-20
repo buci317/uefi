@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>ILI9882Q</PanelName>
+<PanelDescription>ili9882q video mode dsi panel</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive units="Dot Clocks">720</HorizontalActive>
+ <HorizontalFrontPorch units="Dot Clocks">14</HorizontalFrontPorch>
+ <HorizontalBackPorch units="Dot Clocks">14</HorizontalBackPorch>
+ <HorizontalSyncPulse units="Dot Clocks">18</HorizontalSyncPulse>
+ <HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+ <HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+ <HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+ <VerticalActive units="Dot Clocks">1600</VerticalActive>
+ <VerticalFrontPorch units="Lines">230</VerticalFrontPorch>
+ <VerticalBackPorch units="Lines">18</VerticalBackPorch>
+ <VerticalSyncPulse units="Lines">2</VerticalSyncPulse>
+ <VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+ <VerticalTopBorder units="Lines">0</VerticalTopBorder>
+ <VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType>8</InterfaceType>
+ <InterfaceColorFormat>3</InterfaceColorFormat>
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId>1</DSIChannelId>
+ <DSIVirtualId>0</DSIVirtualId>
+ <DSIColorFormat>36</DSIColorFormat>
+ <DSITrafficMode>1</DSITrafficMode>
+ <DSILanes>4</DSILanes>
+ <DSILP11AtInit>True</DSILP11AtInit>
+ <DSILowPowerModeInBLLPEOF>True</DSILowPowerModeInBLLPEOF>
+ <DSILowPowerModeInBLLP>True</DSILowPowerModeInBLLP>
+ <DSIRefreshRate>0x3c0000</DSIRefreshRate>
+ <DSICmdSwapInterface>False</DSICmdSwapInterface>
+ <DSICmdUsingTrigger>False</DSICmdUsingTrigger>
+ <DSIControllerMapping>
+  00
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+29 FF 98 82 01
+29 00 4A 
+29 01 33 
+29 02 35 
+29 03 00 
+29 08 86 
+29 09 01 
+29 0a 73 
+29 0b 00
+29 0c 35 
+29 0d 35 
+29 0e 00 
+29 0f 00
+29 28 53 
+29 29 86
+29 2A 53 
+29 2B 86
+29 F0 4F
+29 12 00 
+29 20 00 
+29 31 07 
+29 32 00 
+29 33 23 
+29 34 02 
+29 35 09 
+29 36 0B 
+29 37 01 
+29 38 22 
+29 39 15 
+29 3A 17 
+29 3B 11 
+29 3C 13 
+29 3D 07 
+29 3E 07 
+29 3F 07 
+29 40 07 
+29 41 07 
+29 42 07 
+29 43 07 
+29 44 07 
+29 45 07 
+29 46 07 
+29 47 07 
+29 48 00 
+29 49 23 
+29 4A 02 
+29 4B 08 
+29 4C 0A 
+29 4D 01 
+29 4E 22 
+29 4F 14 
+29 50 16 
+29 51 10 
+29 52 12 
+29 53 07 
+29 54 07 
+29 55 07 
+29 56 07 
+29 57 07 
+29 58 07 
+29 59 07 
+29 5A 07 
+29 5B 07 
+29 5C 07 
+29 61 07 
+29 62 00 
+29 63 23 
+29 64 02 
+29 65 0A 
+29 66 08 
+29 67 01 
+29 68 22 
+29 69 12 
+29 6A 10 
+29 6B 16 
+29 6C 14 
+29 6D 07 
+29 6E 07 
+29 6F 07 
+29 70 07 
+29 71 07 
+29 72 07 
+29 73 07 
+29 74 07 
+29 75 07 
+29 76 07 
+29 77 07 
+29 78 00 
+29 79 23 
+29 7A 02 
+29 7B 0B 
+29 7C 09 
+29 7D 01 
+29 7E 22 
+29 7F 13 
+29 80 11 
+29 81 17 
+29 82 15 
+29 83 07 
+29 84 07 
+29 85 07 
+29 86 07 
+29 87 07 
+29 88 07 
+29 89 07 
+29 8A 07 
+29 8B 07 
+29 8C 07 
+29 B9 10
+29 d0 01
+29 d1 00
+29 e2 00
+29 e6 22
+29 e7 54
+29 B0 33
+29 B1 33
+29 B2 00
+29 E7 54
+29 FF 98 82 02
+29 F1 1C 
+29 4B 5A 
+29 50 CA 
+29 51 00 
+29 06 8F 
+29 0B A0 
+29 0C 00 
+29 0D 14 
+29 0E E6 
+29 4E 11 
+29 F2 4A 
+29 40 45 
+29 4D CF 
+29 49 02   
+29 47 12   
+29 43 02    
+29 FF 98 82 05
+29 03 01
+29 04 3F
+29 63 9C
+29 64 9C
+29 68 65
+29 69 6B
+29 6A C9
+29 6B BB
+29 85 37
+29 FF 98 82 06
+29 D9 1F 
+29 C0 40 
+29 C1 16 
+29 80 08 
+29 FF 98 82 08									
+29 E0 00 24 4F 74 A6 50 D3 F9 26 4C 95 8B BF EF 1F AA 51 8C B1 DF FF 05 36 72 A4 03 EC
+29 E1 00 24 4F 74 A6 50 D3 F9 26 4C 95 8B BF EF 1F AA 51 8C B1 DF FF 05 36 72 A4 03 EC	
+29 FF 98 82 0B
+29 9A 89
+29 9B 03
+29 9C 06
+29 9D 06
+29 9E E1
+29 9F E1
+29 AA 22
+29 AB E0
+29 AC 7F
+29 AD 3F
+29 FF 98 82 0E
+29 11 10
+29 13 10
+29 00 A0
+29 FF 98 82 00
+05 11 00
+FF 78
+05 29 00
+FF 64
+29 35 10
+</DSIInitSequence>
+<DSITermSequence>
+ 29 FF 98 81 00
+ 05 28
+ FF FF
+ 05 10
+ FF 78
+</DSITermSequence>
+<TLMMGPIODefaultHigh>0x47</TLMMGPIODefaultHigh>
+<Group id='Backlight Configuration'>
+ <BacklightType>1</BacklightType>
+ <BacklightPmicControlType>2</BacklightPmicControlType>
+ <DisplayResetInfo>0 10000 120000 120000 0</DisplayResetInfo>
+</Group>

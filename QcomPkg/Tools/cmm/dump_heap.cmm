@@ -1,0 +1,60 @@
+;============================================================================
+; Name: dump_heap.cmm
+;
+; Description: Show dump of heap free list
+;
+; Copyright (c) 2018 Qualcomm Technologies, Inc.
+; All Rights Reserved.
+; Qualcomm Technologies Proprietary and Confidential.
+;
+;----------------------------------------------------------------------------
+
+;============================================================================
+;
+;                        EDIT HISTORY FOR MODULE
+;
+;  when         who     what, where, why
+;  ----------   ---     -----------------------------------------------------
+;  12-03-2018   yg      Initial version
+;============================================================================;
+
+;
+;
+;   Usage : do dump_heap.cmm
+;
+;     Symbols should have been loaded already
+
+
+;------------------------------------------------------------------------------
+;Entry Point
+;------------------------------------------------------------------------------
+entry
+
+local &free_list
+local &free_node
+local &base
+local &len
+local &prev
+local &next
+
+Main:
+  &free_list=var.address(theheap.free_list)
+  &free_list=string.split("&free_list", ":", 1.)
+
+  &free_node=data.quad(RD:&free_list+0x8)
+  
+  while (&free_node!=&free_list)
+  (
+    &prev=data.quad(RD:&free_node+0x0)
+    &next=data.quad(RD:&free_node+0x8)
+    &len=data.quad(RD:&free_node+0x10)
+
+     print " Base : &next     Len : &len"
+
+     &free_node=&next
+  )
+  print " "
+  print " "
+
+END
+

@@ -1,0 +1,83 @@
+#/** @file DDRTargetLib.inf
+#
+#  DDR Lib
+#  
+#  Copyright (c) 2018 Qualcomm Technologies, Inc.  All Rights Reserved.
+#  Qualcomm Technologies Proprietary and Confidential.
+#
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+# when       who       what, where, why
+# --------   ---       ----------------------------------------------------------
+# 11/22/18   c_vkuppa  External build support
+# 02/21/18   sl        Added DDI sources and enable FEATURE_BOOT_DDI_ENABLE
+# 09/26/17   daisond   Initial Revision
+#
+#==============================================================================
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DDRTargetLib_a
+  FILE_GUID                      = B90EACA0-47CE-79C4-C1BA-14A4973FF8BC
+  MODULE_TYPE                    = SEC
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = DDRTargetLib
+
+[BuildOptions.AARCH64]
+  GCC:*_*_*_CC_FLAGS = -DDDRCC_PLL_EXTENSION_0 -DFEATURE_BOOT_EXTERN_DDR_COMPLETED -DSHARED_IMEM_DDR_PARAM_BASE=0x0C125190 -DSHARED_IMEM_DDR_TRAINING_COOKIE=0x0C125018 -DBUILD_BOOT_CHAIN -DUSE_LOADER_UTIL -Wno-tautological-compare
+  
+[Sources.common]
+  ../../../../Library/DDRLib/common/ddr_sync.c
+  ../../../../Library/DDRLib/common/params/v4/ddr_params.c
+  ../../../../Library/DDRLib/common/ddr_sns_drivers.c
+  ../../../../Library/DDRLib/common/ddr_test.c
+#  ../../../../Library/DDRLib/common/ddr_log.c
+  
+# DDR Target Sources
+  ../../Library/DDRTargetLib/ddr_target.c
+  ../../Library/DDRTargetLib/ddr_external_api.c
+
+
+#DSF Target Config 
+# DDR target sources
+
+
+# SDI source
+# commented as the clock SDI APIs are not yet available for Sdm660
+  ../../Library/DDRTargetLib/ddr_sdi_wrapper.c
+
+  
+  # Header file inclusions  
+  ../../../../Library/DDRLib/common/params/v4/ddr_params.h
+
+#Target header inclusion
+  ../../Library/DDRTargetLib/ddr_status_reg.h
+  ../../Library/DDRTargetLib/ddr_target.h
+
+# Library definition
+  ../../../../Include/Library/LoaderUtils.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  QcomPkg/QcomPkg.dec
+  QcomPkg/SocPkg/SocPkg.dec
+  QcomPkg/XBLLoaderApi.dec
+  QcomPkg/SocPkg/DivarPkg/Library/DDRTargetLib/DDRTargetLibPkg_a.dec
+  QcomPkg/SocPkg/DivarPkg/Library/DSFTargetLib/DSFTargetLibPkg_a.dec
+  QcomPkg/Library/DDRLib/DDRLibPkg.dec
+  
+[LibraryClasses]
+  MuslLib
+  ServicesUtilsLib
+  DSFTargetLib
+  DDITargetLib
+  
+[FeaturePcd]
+
+[FixedPcd]
+ gQcomTokenSpaceGuid.PcdBuildType
+[Guids]
+

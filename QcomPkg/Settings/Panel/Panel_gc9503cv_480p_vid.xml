@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>GC9503CV</PanelName>
+<PanelDescription>Cpt 480p Video Mode Panel (480x800 24bpp)</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive units="Dot Clocks">480</HorizontalActive>
+ <HorizontalFrontPorch units="Dot Clocks">30</HorizontalFrontPorch>
+ <HorizontalBackPorch units="Dot Clocks">30</HorizontalBackPorch>
+ <HorizontalSyncPulse units="Dot Clocks">10</HorizontalSyncPulse>
+ <HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+ <HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+ <HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+ <VerticalActive units="Dot Clocks">800</VerticalActive>
+ <VerticalFrontPorch units="Lines">8</VerticalFrontPorch>
+ <VerticalBackPorch units="Lines">15</VerticalBackPorch>
+ <VerticalSyncPulse units="Lines">2</VerticalSyncPulse>
+ <VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+ <VerticalTopBorder units="Lines">0</VerticalTopBorder>
+ <VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+ <InvertDataPolarity>False</InvertDataPolarity>
+ <InvertVsyncPolairty>False</InvertVsyncPolairty>
+ <InvertHsyncPolarity>False</InvertHsyncPolarity>
+ <BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType units="QDI_DisplayConnectType">8</InterfaceType>
+ <InterfaceColorFormat units="QDI_PixelFormatType">3</InterfaceColorFormat>
+<!-- <PanelOrientation units="MDP_RotateFlipType">2</PanelOrientation>-->
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId units="DSI_Channel_IDType">1</DSIChannelId>
+ <DSIVirtualId units="DSI_Display_VCType">0</DSIVirtualId>
+ <DSIColorFormat units="DSI_ColorFormatType">36</DSIColorFormat>
+ <DSITrafficMode units="DSI_TrafficModeType">2</DSITrafficMode>
+ <DSILanes units="integer">2</DSILanes>
+ <DSILowPowerModeInBLLPEOF units='Bool'>True</DSILowPowerModeInBLLPEOF>
+   <DSILowPowerModeInBLLP units='Bool'>True</DSILowPowerModeInBLLP>
+   <DSIRefreshRate units='integer Q16.16'>0x3C0000</DSIRefreshRate>
+ <DSIControllerMapping>
+  00 
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+39 F0 55 aa 52 08 00
+39 F6 5a 87
+39 C1 3f
+39 C2 0e
+39 C6 F8
+39 C9 10
+39 CD 25
+39 86 99 a3 a3 51 
+39 F8 8a
+39 AC 45
+39 A7 47
+39 A0 dd
+39 FA 8f 00 00 04
+39 71 48
+39 72 48
+39 73 00 44
+39 83 93
+39 97 ee
+39 A3 ee
+39 FD 28 28 00
+39 9A af
+39 9B 5f
+39 82 3a 3a
+39 B1 10
+39 7A 13 1a
+39 7B 13 1a
+39 6D 1e 00 0f 09 01 1f 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1e 1f 08 0a 10 00 1e
+39 60 18 0a 7d 7d 18 02 7d 7d 
+39 63 18 02 6d 6d 18 09 7d 7d
+39 64 18 09 03 1f 03 03 18 08 03 20 03 03 7a 7a 7a 7a
+39 67 18 07 03 21 03 03 18 06 03 22 03 03 7a 7a 7a 7a
+39 D1 00 00 00 40 00 70 00 92 00 b2 00 dc 00 ff 01 34 01 66 01 ac 01 e6 02 43 02 8d 02 8f 02 d3 03 1a 03 48 03 8b 03 ab 03 c0 03 c5 03 ca 03 cc 03 d0 03 e1 03 ff
+39 D2 00 00 00 40 00 70 00 92 00 b2 00 dc 00 ff 01 34 01 66 01 ac 01 e6 02 43 02 8d 02 8f 02 d3 03 1a 03 48 03 8b 03 ab 03 c0 03 c5 03 ca 03 cc 03 d0 03 e1 03 ff
+39 D3 00 00 00 40 00 70 00 92 00 b2 00 dc 00 ff 01 34 01 66 01 ac 01 e6 02 43 02 8d 02 8f 02 d3 03 1a 03 48 03 8b 03 ab 03 c0 03 c5 03 ca 03 cc 03 d0 03 e1 03 ff
+39 D4 00 00 00 40 00 70 00 92 00 b2 00 dc 00 ff 01 34 01 66 01 ac 01 e6 02 43 02 8d 02 8f 02 d3 03 1a 03 48 03 8b 03 ab 03 c0 03 c5 03 ca 03 cc 03 d0 03 e1 03 ff
+39 D5 00 00 00 40 00 70 00 92 00 b2 00 dc 00 ff 01 34 01 66 01 ac 01 e6 02 43 02 8d 02 8f 02 d3 03 1a 03 48 03 8b 03 ab 03 c0 03 c5 03 ca 03 cc 03 d0 03 e1 03 ff
+39 D6 00 00 00 40 00 70 00 92 00 b2 00 dc 00 ff 01 34 01 66 01 ac 01 e6 02 43 02 8d 02 8f 02 d3 03 1a 03 48 03 8b 03 ab 03 c0 03 c5 03 ca 03 cc 03 d0 03 e1 03 ff
+05 11 00
+05 29 00 
+</DSIInitSequence>
+<DSITermSequence>
+05 28 00
+FF 32
+05 10 00
+FF 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+ <BacklightType units='MDP_Panel_BacklightType'>1</BacklightType>
+ <BacklightPmicControlType units='MDP_PmicBacklightControlType'>1</BacklightPmicControlType>
+ <DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

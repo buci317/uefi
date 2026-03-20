@@ -1,0 +1,70 @@
+#/** @file ClockTargetLib.inf
+#
+#  XBL Loader Clock Driver build file.
+#  
+#  Copyright (c) 2017,2018, 2019 Qualcomm Technologies, Inc.  All Rights Reserved.
+#  Qualcomm Technologies Proprietary and Confidential.
+#
+#**/
+
+#=============================================================================
+#                              EDIT HISTORY
+#
+#
+# when      who     what, where, why
+# --------  ------  ----------------------------------------------------
+# 09/16/19  rakhi    Added systemdrivers path in BuildOptions
+# 05/16/17  vphan   Initial SDM855 revision, branched from SDM855.
+#
+#=============================================================================
+
+
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = ClockTargetLib
+  FILE_GUID                      = 9FAC2E72-4842-F555-2E0B-59807D44C66F
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = ClockTargetLib
+
+[Sources]
+  # Include Header
+  ../../../KamortaPkg/Include/msmhwiobase.h
+  ../../../../Include/Library/CoreMsgRam.h
+  ../../../../Include/api/systemdrivers/ClockBoot.h
+  ../../../../Include/api/boot/ddr_drivers.h
+  ../../../../XBLLoader/boot_util.h
+
+[Sources.common]
+  ClockXBL.c
+  ClockDFSInit.c
+  ClockDFSCtrl.c
+  ClockSDI.c
+  ClockBSP.c
+  ClockCPU.c
+  ClockTools.c
+  ClockDriver.c
+  ClockMAPSS.c
+
+[BuildOptions.AARCH64]
+  GCC:*_*_*_CC_FLAGS  = -iquote$(WORKSPACE)/QcomPkg/Include/api/systemdrivers
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  QcomPkg/QcomPkg.dec  
+  QcomPkg/SocPkg/SocPkg.dec
+  #QcomPkg/XBLLoaderApi.dec
+
+[LibraryClasses]
+  CoreUtilsLib
+  BusyWaitLib 
+  BaseLib  
+  ChipInfoLoaderLib
+
+[FixedPcd]
+  gQcomTokenSpaceGuid.PcdBuildType
+  
+[Protocols]
+  gQcomPmicVregProtocolGuid

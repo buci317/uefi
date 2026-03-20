@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>ILI9881D_HELITAI</PanelName>
+<PanelDescription>Cpt 720p Video Mode Panel (720x1440 24bpp)</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive units="Dot Clocks">720</HorizontalActive>
+ <HorizontalFrontPorch units="Dot Clocks">48</HorizontalFrontPorch>
+ <HorizontalBackPorch units="Dot Clocks">50</HorizontalBackPorch>
+ <HorizontalSyncPulse units="Dot Clocks">25</HorizontalSyncPulse>
+ <HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+ <HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+ <HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+ <VerticalActive units="Dot Clocks">1440</VerticalActive>
+ <VerticalFrontPorch units="Lines">24</VerticalFrontPorch>
+ <VerticalBackPorch units="Lines">14</VerticalBackPorch>
+ <VerticalSyncPulse units="Lines">8</VerticalSyncPulse>
+ <VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+ <VerticalTopBorder units="Lines">0</VerticalTopBorder>
+ <VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+ <InvertDataPolarity>False</InvertDataPolarity>
+ <InvertVsyncPolairty>False</InvertVsyncPolairty>
+ <InvertHsyncPolarity>False</InvertHsyncPolarity>
+ <BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType units="QDI_DisplayConnectType">8</InterfaceType>
+ <InterfaceColorFormat units="QDI_PixelFormatType">3</InterfaceColorFormat>
+<!-- <PanelOrientation units="MDP_RotateFlipType">2</PanelOrientation>-->
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId units="DSI_Channel_IDType">1</DSIChannelId>
+ <DSIVirtualId units="DSI_Display_VCType">0</DSIVirtualId>
+ <DSIColorFormat units="DSI_ColorFormatType">36</DSIColorFormat>
+ <DSITrafficMode units="DSI_TrafficModeType">2</DSITrafficMode>
+ <DSILanes units="integer">4</DSILanes>
+ <DSILowPowerModeInBLLPEOF units='Bool'>True</DSILowPowerModeInBLLPEOF>
+   <DSILowPowerModeInBLLP units='Bool'>True</DSILowPowerModeInBLLP>
+   <DSIRefreshRate units='integer Q16.16'>0x3C0000</DSIRefreshRate>
+ <DSIControllerMapping>
+  00 
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+				39 FF 98 81 01
+				39 91 00
+				39 92 00
+				39 93 73
+				39 94 00
+				39 95 00
+				39 96 08
+				39 97 00
+				39 98 00
+				39 09 00
+				39 0A 00
+				39 0B 00
+				39 0C 0B
+				39 0D 00
+				39 0E 00
+				39 0F 1E
+				39 10 1E
+				39 11 00
+				39 12 00
+				39 13 02
+				39 14 00
+				39 15 00
+				39 16 00
+				39 17 00
+				39 18 00
+				39 19 00
+				39 1A 00
+				39 1B 00
+				39 1C 00
+				39 1D 00
+				39 1E C0
+				39 1F C0
+				39 20 06
+				39 21 01
+				39 22 08
+				39 23 03
+				39 24 8C
+				39 25 8C
+				39 26 00
+				39 27 00
+				39 28 33
+				39 29 03
+				39 2A 00
+				39 2B 00
+				39 2C 08
+				39 2D 08
+				39 2E 08
+				39 2F 08
+				39 30 00
+				39 31 00
+				39 32 02
+				39 33 00
+				39 34 00
+				39 35 0A
+				39 36 00
+				39 37 08
+				39 38 3C
+				39 39 07
+				39 3A 00
+				39 3B 00
+				39 3C 00
+				39 40 03
+				39 41 20
+				39 42 00
+				39 43 40
+				39 44 03
+				39 45 00
+				39 46 01
+				39 47 08
+				39 48 00
+				39 49 00
+				39 4A 00
+				39 4B 00
+				39 4C 07
+				39 4D 97
+				39 4E 57
+				39 4F 9B
+				39 50 22
+				39 51 22
+				39 52 22
+				39 53 22
+				39 54 22
+				39 55 22
+				39 56 16
+				39 57 07
+				39 58 86
+				39 59 46
+				39 5A 8A
+				39 5B 22
+				39 5C 22
+				39 5D 22
+				39 5E 22
+				39 5F 22
+				39 60 22
+				39 61 16
+				39 62 06
+				39 63 07
+				39 64 00
+				39 65 08
+				39 66 06
+				39 67 58
+				39 68 5A
+				39 69 54
+				39 6A 56
+				39 6B 02
+				39 6C 02
+				39 6D 02
+				39 6E 02
+				39 6F 02
+				39 70 02
+				39 71 02
+				39 72 02
+				39 73 02
+				39 74 02
+				39 75 02
+				39 76 02
+				39 77 A6
+				39 78 01
+				39 79 A7
+				39 7A 00
+				39 7B 09
+				39 7C 07
+				39 7D 59
+				39 7E 5B
+				39 7F 55
+				39 80 57
+				39 81 02
+				39 82 02
+				39 83 02
+				39 84 02
+				39 85 02
+				39 86 02
+				39 87 02
+				39 88 02
+				39 89 02
+				39 8A 02
+				39 8B 02
+				39 8C 02
+				39 8D A6
+				39 8E 01
+				39 A0 35
+				39 A1 00
+				39 A2 00
+				39 A3 00
+				39 A4 00
+				39 A5 10
+				39 A6 08
+				39 A7 00
+				39 A8 00
+				39 A9 00
+				39 AA 00
+				39 AB 00
+				39 AC 00
+				39 AD 00
+				39 AE FF
+				39 AF 00
+				39 B0 00
+				39 FF 98 81 02
+				39 A0 00 08 0F 0E 0E 1E 12 17 3F 19 25 46 1E 1F 53 27 2A 4B 5C 2E
+				39 C0 00 08 0F 0E 0E 1E 12 17 3F 19 25 46 1E 1F 53 27 2A 4B 5C 2E
+				39 18 F4
+				39 FF 98 81 04
+				39 5D 5B
+				39 5E 5B
+				39 60 51
+				39 62 52
+				39 82 1D
+				39 84 1D
+				39 86 2E
+				39 66 04
+				39 C1 70
+				39 70 60
+				39 71 00
+				39 5B 33
+				39 6C 10
+				39 77 03
+				39 7B 02
+				39 FF 98 81 01
+				39 F0 00
+				39 F1 F0
+				39 FF 98 81 05
+				39 22 3A
+				39 FF 98 81 00
+				39 35 00
+				05 11 00
+				FF 78
+				05 29 00
+				FF 0A
+</DSIInitSequence>
+<DSITermSequence>
+05 28 00
+FF 32
+05 10 00
+FF 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+ <BacklightType units='MDP_Panel_BacklightType'>1</BacklightType>
+ <BacklightPmicControlType units='MDP_PmicBacklightControlType'>1</BacklightPmicControlType>
+ <DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

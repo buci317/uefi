@@ -1,0 +1,20 @@
+{
+    "CFGL":{
+        "file1":{
+            "attributes":"0x0",
+            "config_name":"/pmic_settings.bin",
+            "file_name":"_pmic_settings.bin",
+            "ram_address":"0xc2b1000"
+        },
+        "file2":{
+            "attributes":"0x0",
+            "config_name":"/devcfg.bin",
+            "file_name":"_devcfg.bin"
+        },
+        "file3":{
+            "attributes":"0x0",
+            "config_name":"/clockxblconfig",
+            "file_name":"clockxblconfig"
+        }
+    }
+}

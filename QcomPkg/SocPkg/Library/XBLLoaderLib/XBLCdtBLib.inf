@@ -1,0 +1,52 @@
+#/** @file XBLLoaderLib.inf
+#
+#  XBL Loader Lib
+#  
+#  Copyright (c) 2015-2017 Qualcomm Technologies, Inc.  All Rights Reserved.
+#  Qualcomm Technologies Proprietary and Confidential.
+#
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+#
+# when       who     what, where, why
+# --------   ---     ---------------------------------------------------------
+# 03/28/17   kpa     Increase internal heap size to 24kb
+# 02/10/17   kpa     Further Increase internal heap size to 14kb
+# 02/10/16   kpa     Increase internal heap size to 12kb
+# 03/18/16   kpa     Added sbl1_sdi_Aarch64.s
+# 08/16/15   plc     Update to 8996 Tip
+# 08/11/15   plc     Reenable UART 
+# 08/07/15   plc     Disable UART for now, until UART delivered for 8998
+# 05/12/15   bh      Replace LoaderUtilsLib with MuslLib
+# 05/12/15   kpa     replace ram_partition_v1.h by ram_partition.h
+# 05/01/15   plc     Initial Revision
+#
+#==============================================================================
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = XBLCdtLib
+  FILE_GUID                      = 54389430-dfc7-48e2-8915-33aa39618edd
+  MODULE_TYPE                    = BASE
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = XBLCdtLib
+
+[Sources.common]
+  boot_cdt_array_b.c
+
+[BuildOptions.AARCH64]
+  GCC:*_*_*_CC_FLAGS = -Werror -DBOOT_PBL_H=\"pbl_sbl_shared.h\"  -DBUILD_BOOT_CHAIN 
+  
+[Packages]
+  MdePkg/MdePkg.dec
+  QcomPkg/QcomPkg.dec
+  QcomPkg/XBLLoaderApi.dec  
+  QcomPkg/SocPkg/SocPkg.dec
+  QcomPkg/SocPkg/Library/XBLLoaderLib/XBLLoaderLibPkg.dec
+
+[LibraryClasses]
+  BaseLib
+

@@ -1,0 +1,17 @@
+Upscaling MBN header v5 to MBN header v6
+Performing OEM sign on image: /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/Build/AgattiLAA/Core/RELEASE_CLANG40LINUX/FV/uefi.elf
+image is stored at /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/sign/default/uefi/uefi.elf
+Image /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/sign/default/uefi/uefi.elf is not encrypted
+OEM signed image with ECDSA
+Image /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/sign/pid-3754757-ckRVnr-6733043fa3991d83e9072d9d0e27848ddcdbd71045779a7613eb41783e5cf4783202c532b466277dc588ee8d133f7118 signature is valid
+
+| Integrity Check             | False  |
+| Signed                      | False  |
+| Encrypted                   | False  |
+| Size of signature           | 104    |
+| Size of one cert            | 2048   |
+| Num of certs in cert chain  | 3      |
+| Number of root certs        | 1      |
+| Maximum number of root certs| 1      |
+| Cert chain size             | 6144   |
+

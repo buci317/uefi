@@ -1,0 +1,4 @@
+Logging to /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/Sectools_Builder_uefifv_log.txt
+Sectools Builder config was provided using deprecated api
+Installation was skipped because a value for sectools_install_base_dir was not provided
+Installation was skipped because a value for sectools_install_base_dir was not provided

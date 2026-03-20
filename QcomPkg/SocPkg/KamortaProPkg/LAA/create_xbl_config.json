@@ -1,0 +1,14 @@
+{
+	"CFGL": {
+		"file1": {
+    	"file_name" : "/Build/KamortaProLAA/xblconfig/Pmic.bin", 
+      "config_name": "/pmic_settings.bin",
+			"attributes": "0"
+		},
+		"file2" : {
+			"file_name" : "/Build/KamortaProLAA/Loader/devcfg_xblconfig.bin",
+      		"config_name": "/devcfg.bin",
+			"attributes": "0"
+		}		
+	}
+}

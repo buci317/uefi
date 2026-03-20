@@ -1,0 +1,99 @@
+Upscaling MBN header v5 to MBN header v6
+Performing OEM sign on image: /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/Build/AgattiLAA/Loader/RELEASE_CLANG40LINUX/AARCH64/xbl.elf
+Signed image is stored at /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/sign/default/sbl1/xbl.elf
+OEM signed image with ECDSA
+Image /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/sign/default/sbl1/xbl.elf signature is valid
+Image /code/zhaizhaogong/Andriod/BP/iot-high-mid-2024-spf-1-0_amss_standard_oem/BOOT.XF.4.1/boot_images/QcomPkg/SocPkg/AgattiPkg/Bin/LAA/RELEASE/sign/default/sbl1/xbl.elf is not encrypted
+
+Base Properties: 
+| Integrity Check             | True  |
+| Signed                      | True  |
+| Encrypted                   | False |
+| Size of signature           | 104   |
+| Size of one cert            | 2048  |
+| Num of certs in cert chain  | 3     |
+| Number of root certs        | 1     |
+| Maximum number of root certs| 1     |
+| Cert chain size             | 6144  |
+
+ELF Properties: 
+Header: 
+| Magic                      | ELF                           |
+| Class                      | ELF64                          |
+| Data                       | 2's complement, little endian  |
+| Version                    | 1 (Current)                    |
+| OS/ABI                     | No extensions or unspecified   |
+| ABI Version                | 0                              |
+| Type                       | EXEC (Executable file)         |
+| Machine                    | 183                            |
+| Version                    | 0x1                            |
+| Entry address              | 0x0c225908                     |
+| Program headers offset     | 0x00000040                     |
+| Section headers offset     | 0x00000000                     |
+| Flags                      | 0x00000000                     |
+| ELF header size            | 64                             |
+| Program headers size       | 56                             |
+| Number of program headers  | 15                             |
+| Section headers size       | 0                              |
+| Number of section headers  | 0                              |
+| String table section index | 0                              |
+
+Program Headers: 
+| Num | Type | Offset | VirtAddr | PhysAddr | FileSize | MemSize | Flags | Align |
+|-----|------|--------|----------|----------|----------|---------|-------|-------|
+|  1  | LOAD |0x0556b0|0x0c119000|0x0c119000| 0x002a40 | 0x002a40|   RE  | 0x1000|
+|  2  | LOAD |0x0580f0|0x0c11c000|0x0c11c000| 0x000d64 | 0x000d64|   RW  | 0x1000|
+|  3  | LOAD |0x06f4c0|0x0c11e000|0x0c11e000| 0x000000 | 0x0018c4|   RW  | 0x1000|
+|  4  | LOAD |0x0556b0|0x0c219000|0x0c219000| 0x000000 | 0x00a000|   RW  | 0x1000|
+|  5  | LOAD |0x003000|0x0c225000|0x0c225000| 0x0456ac | 0x0456ac|   RE  | 0x1000|
+|  6  | LOAD |0x0486b0|0x0c276000|0x0c276000| 0x000000 | 0x003000|   RW  | 0x1000|
+|  7  | LOAD |0x0486b0|0x0c279000|0x0c279000| 0x00d000 | 0x00d000|   RW  | 0x1000|
+|  8  | LOAD |0x0556b0|0x0c286000|0x0c286000| 0x000000 | 0x0109e0|   RW  | 0x1000|
+|  9  | LOAD |0x058e60|0x0c29b000|0x0c29b000| 0x016658 | 0x016658|  RWE  | 0x1000|
+|  10 | LOAD |0x2824c0|0x0c350000|0x0c350000| 0x023000 | 0x023000|   RE  | 0x1000|
+|  11 | LOAD |0x0556b0|0x45e00000|0x45e00000| 0x000000 | 0x02b0e0|   RW  | 0x1000|
+|  12 | LOAD |0x2a54c0|0x45e35000|0x45e35000| 0x04e9af | 0x04e9af|   RE  | 0x1000|
+|  13 | LOAD |0x2f93c0|0x45e97000|0x45e97000| 0x000000 | 0x001fe0|   RW  | 0x1000|
+|  14 | LOAD |0x2f3e70|0x45ea7000|0x45ea7000| 0x005550 | 0x04e614|   RW  | 0x1000|
+|  15 | LOAD |0x06f4c0|0x5fc00000|0x5fc00000| 0x213000 | 0x213000|  RWE  | 0x1000|
+
+Hash Segment Properties: 
+| Header Size     | 168B  |
+| Hash Algorithm  | sha384|
+
+Header: 
+| cert_chain_ptr              | 0xffffffff  |
+| cert_chain_size             | 0x00001800  |
+| cert_chain_size_qti         | 0x00000000  |
+| code_size                   | 0x00000330  |
+| image_id                    | 0x00000005  |
+| image_size                  | 0x00001b98  |
+| metadata_major_version      | 0x00000000  |
+| metadata_major_version_qti  | 0x00000000  |
+| metadata_minor_version      | 0x00000000  |
+| metadata_minor_version_qti  | 0x00000000  |
+| metadata_size               | 0x00000078  |
+| metadata_size_qti           | 0x00000000  |
+| sig_ptr                     | 0xffffffff  |
+| sig_size                    | 0x00000068  |
+| sig_size_qti                | 0x00000000  |
+| version                     | 0x00000006  |
+Metadata:
+| anti_rollback_version        | 0x00000000  |
+| app_id                       | 0x00000000  |
+| debug                        | 0x00000000  |
+| hw_id                        | 0x00000000  |
+| in_use_soc_hw_version        | 0x00000001  |
+| model_id                     | 0x00000000  |
+| mrc_index                    | 0x00000000  |
+| multi_serial_numbers         | 0x00000000  |
+| oem_id                       | 0x00000000  |
+| oem_id_independent           | 0x00000000  |
+| root_revoke_activate_enable  | 0x00000000  |
+| rot_en                       | 0x00000000  |
+| soc_vers                     | 0x00009003  |
+| sw_id                        | 0x00000000  |
+| uie_key_switch_enable        | 0x00000000  |
+| use_serial_number_in_signing | 0x00000000  |
+
+

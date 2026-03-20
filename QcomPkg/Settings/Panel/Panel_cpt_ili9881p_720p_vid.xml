@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>ILI9881p</PanelName>
+<PanelDescription>Cpt 720p Video Mode Panel (720x1280 24bpp)</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive>720</HorizontalActive>
+ <HorizontalFrontPorch>40</HorizontalFrontPorch>
+ <HorizontalBackPorch>60</HorizontalBackPorch>
+ <HorizontalSyncPulse>20</HorizontalSyncPulse>
+ <HorizontalSyncSkew>0</HorizontalSyncSkew>
+ <HorizontalLeftBorder>0</HorizontalLeftBorder>
+ <HorizontalRightBorder>0</HorizontalRightBorder>
+ <VerticalActive>1280</VerticalActive>
+ <VerticalFrontPorch>24</VerticalFrontPorch>
+ <VerticalBackPorch>24</VerticalBackPorch>
+ <VerticalSyncPulse>8</VerticalSyncPulse>
+ <VerticalSyncSkew>0</VerticalSyncSkew>
+ <VerticalTopBorder>0</VerticalTopBorder>
+ <VerticalBottomBorder>0</VerticalBottomBorder>
+ <InvertDataPolarity>False</InvertDataPolarity>
+ <InvertVsyncPolairty>False</InvertVsyncPolairty>
+ <InvertHsyncPolarity>False</InvertHsyncPolarity>
+ <BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType>8</InterfaceType>
+ <InterfaceColorFormat>3</InterfaceColorFormat>
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId>1</DSIChannelId>
+ <DSIVirtualId>0</DSIVirtualId>
+ <DSIColorFormat>36</DSIColorFormat>
+ <!--added by luhuan@meig for task:15384 fix no display in new base in bp start-->
+ <DSITrafficMode>2</DSITrafficMode>
+ <!--added by luhuan@meig for task:15384 fix no display in new base in bp end-->
+ <DSILanes>4</DSILanes>
+   <DSILowPowerModeInBLLPEOF>True</DSILowPowerModeInBLLPEOF>
+   <DSILowPowerModeInBLLP>True</DSILowPowerModeInBLLP>
+   <DSIRefreshRate>0x3C0000</DSIRefreshRate>
+ <DSIControllerMapping>
+  00 
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+ 39 FF 98 81 01
+ 39 44 31
+ 39 FF 98 81 05
+ 39 B2 70
+ 39 04 28
+ 39 30 F7
+ 39 29 00
+ 39 2A 14
+ 39 38 A8
+ 39 1A 50
+ 39 52 5F
+ 39 54 28
+ 39 55 25
+ 39 26 02
+ 39 3D A1
+ 39 1B 01
+ 39 FF 98 81 02
+ 39 42 2F
+ 39 01 50
+ 39 15 10
+ 39 57 00
+ 39 58 16
+ 39 59 25
+ 39 5A 13
+ 39 5B 16
+ 39 5C 29
+ 39 5D 1D
+ 39 5E 1F
+ 39 5F 85
+ 39 60 1E
+ 39 61 2A
+ 39 62 72
+ 39 63 19
+ 39 64 16
+ 39 65 4A
+ 39 66 21
+ 39 67 28
+ 39 68 4F
+ 39 69 5D
+ 39 6A 25
+ 39 6B 00
+ 39 6C 16
+ 39 6D 25
+ 39 6E 13
+ 39 6F 16
+ 39 70 29
+ 39 71 1D
+ 39 72 1F
+ 39 73 85
+ 39 74 1E
+ 39 75 2A
+ 39 76 72
+ 39 77 19
+ 39 78 16
+ 39 79 4A
+ 39 7A 21
+ 39 7B 28
+ 39 7C 4F
+ 39 7D 5D
+ 39 7E 25
+ 39 FF 98 81 06
+ 39 01 03
+ 39 04 70
+ 39 2B 0A
+ 39 FF 98 81 00
+ 05 11 00
+ FF 78
+ 05 29 00
+ FF 14
+ 39 35 00
+</DSIInitSequence>
+<DSITermSequence>
+ 05 28
+ FF 32
+ 05 10 00
+ FF 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+<BacklightType>1</BacklightType>
+ <BacklightPmicControlType>1</BacklightPmicControlType>
+ <DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

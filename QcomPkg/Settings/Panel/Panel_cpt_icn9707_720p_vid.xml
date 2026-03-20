@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>ICN9707</PanelName>
+<PanelDescription>icn9707 yuntang 720x1280 video mode dsi panel</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive units="Dot Clocks">720</HorizontalActive>
+ <HorizontalFrontPorch units="Dot Clocks">40</HorizontalFrontPorch>
+ <HorizontalBackPorch units="Dot Clocks">40</HorizontalBackPorch>
+ <HorizontalSyncPulse units="Dot Clocks">10</HorizontalSyncPulse>
+ <HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+ <HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+ <HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+ <VerticalActive units="Dot Clocks">1280</VerticalActive>
+ <VerticalFrontPorch units="Lines">16</VerticalFrontPorch>
+ <VerticalBackPorch units="Lines">12</VerticalBackPorch>
+ <VerticalSyncPulse units="Lines">4</VerticalSyncPulse>
+ <VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+ <VerticalTopBorder units="Lines">0</VerticalTopBorder>
+ <VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+ <InvertDataPolarity>False</InvertDataPolarity>
+ <InvertVsyncPolairty>False</InvertVsyncPolairty>
+ <InvertHsyncPolarity>False</InvertHsyncPolarity>
+ <BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType units="QDI_DisplayConnectType">8</InterfaceType>
+ <InterfaceColorFormat units="QDI_PixelFormatType">3</InterfaceColorFormat>
+<!-- <PanelOrientation units="MDP_RotateFlipType">2</PanelOrientation>-->
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId units="DSI_Channel_IDType">1</DSIChannelId>
+ <DSIVirtualId units="DSI_Display_VCType">0</DSIVirtualId>
+ <DSIColorFormat units="DSI_ColorFormatType">36</DSIColorFormat>
+ <DSITrafficMode units="DSI_TrafficModeType">2</DSITrafficMode>
+ <DSILanes units="integer">4</DSILanes>
+ <DSILowPowerModeInBLLPEOF units='Bool'>True</DSILowPowerModeInBLLPEOF>
+   <DSILowPowerModeInBLLP units='Bool'>True</DSILowPowerModeInBLLP>
+   <DSIRefreshRate units='integer Q16.16'>0x3C0000</DSIRefreshRate>
+ <DSIControllerMapping>
+  00 
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+39 F0 5A 59
+ 39 F1 A5 A6
+ 39 B4 0E 24 01 1C 08 1D 0C 12 10 04 06 03 03 03 03 03 03 03 03 03 03 03
+ 39 B3 0F 24 01 1C 08 1D 0D 13 11 05 07 03 03 03 03 03 03 03 03 03 03 03
+ 39 B0 76 54 76 57 33 33 14 31 24 00 00 9C 00 00 09
+ 39 B1 53 A0 00 85 0A 00 00 80 00 00 5F
+ 39 B2 37 09 08 8B 08 00 22 00 44 D9
+ 39 B6 83 88
+ 39 B7 01 01 09 0D 11 19 1D 15 00 25 21 00 00 00 00 02 F7 38
+ 39 B8 B8 52 02 CC
+ 39 BA 27 D3
+ 39 BD 43 0E 0E 70 70 28 20
+ 39 C1 00 0F 0E 01 00 36 3A 08
+ 39 C3 02 31
+ 39 C6 00 00 FF 00 00 FF 00 00
+ 39 C7 45 2B 41 00 02
+ 39 C8 7C 63 53 46 42 33 38 22 3C 3C 3D 5C 4B 53 45 41 33 20 06 7C 64 53 46 43 33 38 22 3C 3C 3D 5C 4B 53 45 41 33 20 06
+ 39 D4 00 00 00 32 04 51
+ 39 EF 00 00
+ 39 F1 5A 59
+ 39 F0 A5 A6
+ 05 11 00
+ ff C8
+ 05 29 00
+ ff 78
+</DSIInitSequence>
+<DSITermSequence>
+ 05 28
+ FF 14
+ 05 10 00
+ FF 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+ <BacklightType units='MDP_Panel_BacklightType'>1</BacklightType>
+ <BacklightPmicControlType units='MDP_PmicBacklightControlType'>1</BacklightPmicControlType>
+ <DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

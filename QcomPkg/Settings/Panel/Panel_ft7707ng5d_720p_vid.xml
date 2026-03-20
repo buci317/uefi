@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>7707</PanelName>
+<PanelDescription>720p Video Mode Panel (720x1600 24bpp)</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive units="Dot Clocks">720</HorizontalActive>
+ <HorizontalFrontPorch units="Dot Clocks">24</HorizontalFrontPorch>
+ <HorizontalBackPorch units="Dot Clocks">24</HorizontalBackPorch>
+ <HorizontalSyncPulse units="Dot Clocks">16</HorizontalSyncPulse>
+ <HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+ <HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+ <HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+ <VerticalActive units="Dot Clocks">1600</VerticalActive>
+ <VerticalFrontPorch units="Lines">130</VerticalFrontPorch>
+ <VerticalBackPorch units="Lines">110</VerticalBackPorch>
+ <VerticalSyncPulse units="Lines">8</VerticalSyncPulse>
+ <VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+ <VerticalTopBorder units="Lines">0</VerticalTopBorder>
+ <VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+ <InvertDataPolarity>False</InvertDataPolarity>
+ <InvertVsyncPolairty>False</InvertVsyncPolairty>
+ <InvertHsyncPolarity>False</InvertHsyncPolarity>
+ <BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType units="QDI_DisplayConnectType">8</InterfaceType>
+ <InterfaceColorFormat units="QDI_PixelFormatType">3</InterfaceColorFormat>
+<!-- <PanelOrientation units="MDP_RotateFlipType">2</PanelOrientation>-->
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId units="DSI_Channel_IDType">1</DSIChannelId>
+ <DSIVirtualId units="DSI_Display_VCType">0</DSIVirtualId>
+ <DSIColorFormat units="DSI_ColorFormatType">36</DSIColorFormat>
+ <DSITrafficMode units="DSI_TrafficModeType">2</DSITrafficMode>
+ <DSILanes units="integer">4</DSILanes>
+ <DSILowPowerModeInBLLPEOF units='Bool'>True</DSILowPowerModeInBLLPEOF>
+   <DSILowPowerModeInBLLP units='Bool'>True</DSILowPowerModeInBLLP>
+   <DSIRefreshRate units='integer Q16.16'>0x3C0000</DSIRefreshRate>
+ <DSIControllerMapping>
+  00 
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+ 29 41 5A
+ 29 4C 03
+ 29 41 5A 24
+ 29 90 5A
+ 29 41 5A 03
+ 29 80 C5 00
+ 29 41 5A 08
+ 29 80 C5 8A 05
+ 29 41 5A 09
+ 29 80 5A 51 B5 2A 6C E5 4A 01 40 62 0F 82 20 08 F0 B7
+ 29 90 00 24 42 0A E3 91 A4 F0 AE B9 66 20 19 A1 26 00
+ 29 A0 51 55 55 00 A0 4D 06 11 0D 60 00 FF FF 03 A5 E6
+ 29 B0 08 3A 12 64 0B 00 00 11 00 60 00 FF FF 03 FF 34
+ 29 C0 0C FF 18 9F 0F 00 08 00
+ 29 41 5A 0A
+ 29 80 FF A5 4B 03 00 23 39 4F 64 78 7F AE A5 D5 6A 40
+ 29 90 7E 58 55 45 34 23 14 0B 00 23 39 4F 64 78 7F AE
+ 29 A0 A5 D5 6A 40 7E 58 55 45 34 23 14 0B 00
+ 29 41 5A 0B
+ 29 80 00 00 20 44 08 00 A0 47 00 00 10 22 04 00 B0 23
+ 29 90 15 00
+ 29 41 5A 0C
+ 29 80 BA 68 68 01 32 74 A0 05 00 60 15 00 50 15 56 51
+ 29 90 15 55 61 15 00 60 15 00 50 15 56 51 15 55 61 95
+ 29 A0 AB 18 00 05 00 05 00 05 00 49 29 84 52 01 09 00
+ 29 B0 00 00
+ 29 41 5A 0D
+ 29 80 F0 B1 71 EF 4B C0 80
+ 29 41 5A 0E
+ 29 80 FF 01 55 55 23 88 88 1C
+ 29 41 5A 0F
+ 29 80 B3 07 70 C0 11 E0 63 08 52 41 58 49 03 52 4C 4C
+ 29 90 68 68 68 4C 4C 7C 14 00 20 06 C2 00 04 06 0C 00
+ 29 A0 00 92 00 00
+ 29 41 5A 10
+ 29 80 00 00 03 E7 1F 17 10 48 80 AA D0 18 30 88 41 8A
+ 29 90 39 28 A9 C5 9A 7B F0 07 7E E0 07 7E 20 10 00
+ 29 41 5A 11
+ 29 80 46 77 03 40 CA F3 FF 83 30 08 C4 06 A1 D8 24 18
+ 29 90 30 C6 66 C1 80 31 15 CB E5 D2 68 6C 36 1D 04 C8
+ 29 A0 B0 D9 88 60 B0 81 40 1A 1B 48 63 03 B9 00 1C 80
+ 29 B0 50 30 00 E0 E1 01 00 28 0E 06 43 55 55 55 55 55
+ 29 C0 95 88 88 88 88 88 C8 08 86 C6 E3 81 00 20 00 21
+ 29 D0 42 88 00 00 00 00 40 00 00 31 04 41 06 00 00 00
+ 29 E0 00 92 04 00 92 04 00 00 00 00 92 04 00 85 11 0C
+ 29 F0 00 00 40 00 00 00 00 5E 4A 01 78 00 08 00 00
+ 29 41 5A 12
+ 29 80 00 00 00 00 00 02 03 00 00 00 00 02 03 01 41 37
+ 29 90 F1 E7 00 00 00 00 00 00 00 00 00 00 00 2D 23 05
+ 29 A0 FB 08 2D 23 05 FB 0C
+ 29 41 5A 13
+ 29 80 FD 0F 00 0C 00 00 00 00 01 08 01 1C 44 0C CE E7
+ 29 90 62 0E 24 98 AC 21 01 00 D0 93 24 49 06 20
+ 29 41 5A 14
+ 29 80 01 02 49 36 E9 EF F7 FB FD 7E 01 00 00 90 C5 03
+ 29 90 1C 3E 20 16 E0 F0 01 1B 00 87 0F D8 02 38 7C 00
+ 29 A0 00 FC 7E 00 00 E0 F7 03 00 00 00 00 00 00 00 00
+ 29 B0 00 00 00 00 00 00 00 00 00 FC B1 1F 2B 00 40 A1
+ 29 C0 50 78 07 DA F4 90 51 1C 6F 40 9B 1E 32 8A E3 05
+ 29 D0 68 D3 43 46 71 BC 02 6D 7A C8 28 8E 97 A0 4D 0F
+ 29 E0 19 C5 F1 1A B4 E9 21 A3 38 5E 84 36 3D 64 14 C7
+ 29 F0 AB D0 A6 87 8C E2 18 01 BF DF 08 00 00 00 00 00
+ 29 41 5A 15
+ 29 80 00 00 00 00 00 00 00 00 00 00 00 00 02 D9 E0 F7
+ 29 90 A3 00 20 73 C5 A8 C5 07 C9 90 59 31 6A F1 41 32
+ 29 A0 64 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+ 29 B0 08 00 00 00 00 00 00 C0 1E 00 E0 01 08 D3 34 DB
+ 29 C0 96 34 B9 4E 30 14 47 B2 4C D3 34 DB B6 35 4D B3
+ 29 D0 6D 4D 92 EB 18 84 00 28 C8 34 4D B3 6D 5B D3 34
+ 29 E0 DB 96 34 B9 0E 20 10 06 A2 4C D3 34 DB B6 35 4D
+ 29 F0 B3 6D 4D 92 EB 1C C5 10 2C C9 34 4D B3 6D 5B 80
+ 29 41 5A 16
+ 29 80 82 82 82 02 00 00 00 00 00 00 00 00 00 00 00 00
+ 29 90 00 00 00 00 F0 20
+ 29 41 5A 18
+ 29 80 EF BD F7 DE 7B EF BD 07 08 08 0A 0C 0C 0C 0C 0C
+ 29 90 0C 0C 0C 5C 09 A8 AA AA AA AA AA AA AA AA AA 5A
+ 29 A0 59 59 59 59 59 59 59 59 59 59 59 09 04 FF 00 80
+ 29 B0 80 00 04 20 00 01 08 40 00 02 10 80 00 04 00
+ 29 41 5A 19
+ 29 80 C0 AF A3 9B 92 8D 8A 86 84 83 82 81 00 50 F6 CF
+ 29 90 FC 2F F3 EF CF BF 0F FF AF B5 71 0E 6C 4A 69 08
+ 29 A0 00 00 08 00
+ 29 41 5A 1A
+ 29 80 00 04 08 0C 00 10 14 18 1C 00 20 28 30 38 00 40
+ 29 90 48 50 58 00 60 68 70 78 00 80 88 90 98 00 A0 A8
+ 29 A0 B0 B8 00 C0 C8 D0 D8 00 E0 E8 F0 F8 00 FC FE FF
+ 29 B0 00 00 04 08 0C 00 10 14 18 1C 00 20 28 30 38 00
+ 29 C0 40 48 50 58 00 60 68 70 78 00 80 88 90 98 00 A0
+ 29 D0 A8 B0 B8 00 C0 C8 D0 D8 00 E0 E8 F0 F8 00 FC FE
+ 29 E0 FF 00 00 04 08 0C 00 10 14 18 1C 00 20 28 30 38
+ 29 F0 00 40 48 50 58 00 60 68 70 78 00 80 88 90 98 00
+ 29 41 5A 1B
+ 29 80 A0 A8 B0 B8 00 C0 C8 D0 D8 00 E0 E8 F0 F8 00 FC
+ 29 90 FE FF 00 00
+ 29 41 5A 20
+ 29 80 7C 00 00 00 00 00 00
+ 29 41 5A 22
+ 29 80 2D D3 00 55 55 55 55 55 55 55 55 9F 00
+ 29 41 5A 23
+ 29 80 01 05 00 05 00 00 00 00 00 00 00 00 00 00 00 00
+ 29 90 FF 0F 00 00 00 03 00 00 00 FF 07 35
+ 29 41 5A 24
+ 29 80 00 03 00 FF FF 20 00 00 00 00 00 00 00 00 D3 A1
+ 29 90 5A 5A 5A 55 00 00 00 00 00 00 00 00 00 00 00 00
+ 29 42 24
+ 29 90 00
+ 29 41 5A 2F
+ 29 19 00
+ 05 11 00
+ FF 78
+ 05 29 00
+ FF 14
+ 29 35 00
+</DSIInitSequence>
+<DSITermSequence>
+ 05 28
+ FF 32
+ 05 10 00
+ FF 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+ <BacklightType units='MDP_Panel_BacklightType'>1</BacklightType>
+ <BacklightPmicControlType units='MDP_PmicBacklightControlType'>1</BacklightPmicControlType>
+ <DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

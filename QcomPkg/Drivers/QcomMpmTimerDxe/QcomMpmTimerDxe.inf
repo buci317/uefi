@@ -1,0 +1,49 @@
+#/*===============================================================================
+#  Copyright (c) 2019 Qualcomm Technologies, Inc.  All Rights Reserved.
+#  
+#  FILE:         QcomMpmTimerDxe.inf
+#  DESCRIPTION:    
+#  
+#  REVISION HISTORY
+#  when       who         what, where, why
+#  --------   ---         --------------------------------------------------------
+#  04/05/19   am          initial version
+#
+#================================================================================*/
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = QcomMpmTimerDxe
+  FILE_GUID                      = 53D39438-814A-4D9C-87C1-07E8C713F4C4
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = MpmTimerDxeEntry
+
+  
+[Sources.common]
+  QcomMpmTimerDxe.c
+  
+[Packages]
+  QcomPkg/QcomPkg.dec
+  MdePkg/MdePkg.dec
+  EmbeddedPkg/EmbeddedPkg.dec
+  ArmPkg/ArmPkg.dec
+
+[LibraryClasses]
+  UefiDriverEntryPoint
+  PcdLib
+  
+[Pcd]
+  gQcomTokenSpaceGuid.PcdTimeTickClkAddress
+  
+[Protocols]
+   gEfiQcomMpmTimerProtocolGuid     ## PRODUCES
+   
+[Guids]
+   gQcomTokenSpaceGuid              ## CONSUMES
+  
+[Depex]
+  #Protocol is irrelevant, adding to prevent auto dispatch of DXE
+  SOR  gEfiPlatformInfoProtocolGuid
+
+  

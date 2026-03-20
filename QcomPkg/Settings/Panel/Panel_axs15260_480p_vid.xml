@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>AXS15260</PanelName>
+<PanelDescription>axs15260 video mode dsi panel</PanelDescription>
+<Group id="Active Timing">
+ <HorizontalActive units="Dot Clocks">480</HorizontalActive>
+ <HorizontalFrontPorch units="Dot Clocks">70</HorizontalFrontPorch>
+ <HorizontalBackPorch units="Dot Clocks">70</HorizontalBackPorch>
+ <HorizontalSyncPulse units="Dot Clocks">10</HorizontalSyncPulse>
+ <HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+ <HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+ <HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+ <VerticalActive units="Dot Clocks">800</VerticalActive>
+ <VerticalFrontPorch units="Lines">125</VerticalFrontPorch>
+ <VerticalBackPorch units="Lines">20</VerticalBackPorch>
+ <VerticalSyncPulse units="Lines">2</VerticalSyncPulse>
+ <VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+ <VerticalTopBorder units="Lines">0</VerticalTopBorder>
+ <VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+</Group>
+<Group id="Display Interface">
+ <InterfaceType>8</InterfaceType>
+ <InterfaceColorFormat>3</InterfaceColorFormat>
+</Group>
+<Group id="DSI Interface">
+ <DSIChannelId>1</DSIChannelId>
+ <DSIVirtualId>0</DSIVirtualId>
+ <DSIColorFormat>36</DSIColorFormat>
+ <DSITrafficMode>1</DSITrafficMode>
+ <DSILanes>2</DSILanes>
+ <DSILP11AtInit>True</DSILP11AtInit>
+ <DSILowPowerModeInBLLPEOF>True</DSILowPowerModeInBLLPEOF>
+ <DSILowPowerModeInBLLP>True</DSILowPowerModeInBLLP>
+ <DSIRefreshRate>0x3c0000</DSIRefreshRate>
+ <DSICmdSwapInterface>False</DSICmdSwapInterface>
+ <DSICmdUsingTrigger>False</DSICmdUsingTrigger>
+ <DSIControllerMapping>
+  00
+ </DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+29 BB 00 00 00 00 00 00 5a a5 
+29 f8 21 A0 
+29 a0 00 10 00 02 00 00 04 ff 00 05 3a 3a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 a0 
+29 A1 8f E5 11 aa 55 00 02 00 00 00 01 26 26 32 92 93 13 92 90 90 90 84 
+29 A2 00 06 10 1C 12 06 14 00 00 00 00 00 FF 80 43 88 88 ff ff 20 90 00 20 90 00 E0 01 7F FF 00 00 00 00 00 E7 FF FF 00                   
+29 A4 85 85 92 82 AF AD AD 80 10 30 40 40 20 50 60 53                                                                                                                                                                                      
+29 b8 03 08 08 20 00 02 50 5e 1f 8f 40 00 03 00 83 90 90 90 90 90 90 90 90 90 90 90 90 90                   
+29 B9 64 34 78 32 AA 55 AA 00 00 00 F0 00 13 C8 00 10 27 C8 00 64 10 FF 14 07 1E 0A 00 00 00 00                   
+29 BA 40 80 0E 10 0E 10 90 13 03 ff 04 22 00 00 00 00 00 00 00 00 00 30 
+29 c1 72 04 02 02 71 05 18 00 02 00 01 01 43 ff ff 7f 4f 52 00 4f 52 00 54 3b 0b 04 06 ff ff 00 
+29 c3 00 c0 
+29 c4 02 02 c0 83 00 63 00 0c 03 0c 01 01 03 10 3e 06 9d 05 03 80 fe 10 10 00 0a 0a 48 48 84 a5 
+29 C5 19 19 00 3e 30 3e 0d 30 30 10 88 19 19 19 19 19 19 6B 03 10 10 10 00 
+29 c6 05 0a 05 0A c0 e0 2e 03 12 22 12 22 01 00 00 02 C8 22 FA E8 30 64 00 08 00 09 F0 00 00 F0 01 
+29 c7 50 10 28 00 a2 00 4f 00 00 FF a8 99 9C 60 07 04 0c 0d 0e 0f 01 01 01 01 30 10 08 ff ff ff ff 03 00 00 00 00 00 00 00 00 00 
+29 CF 3C 1E 88 50 FF 18 16 18 16 0A 8C 3C 69 0E 6E 88 0C 0F 22 88 AA 55 04 04 91 A0 30 24 BB 01 00 
+29 d0 00 00 01 24 08 05 30 01 ff 11 c1 c2 22 22 00 03 10 12 40 10 1e 51 15 00 ff 20 00 03 0d 16 a2 28 28 28 28 28 28 00 2f ff 0d 02 13 12 
+29 d5 40 40 92 00 79 03 1c 7a 06 1c 7a 06 0B 01 00 4E 03 03 03 03 8A 01 03 00 20 53 2d 40 40 00 40 40 04 00 1f 69 1f 30 30 
+29 d6 10 32 54 76 98 BA DC FE 02 00 01 83 22 2A 00 2B 23 00 40 40 40 40 03 30 00 88 08 28 01 00 00 00 00 00 00 00 00 12 00 00 00 00 20 
+29 d7 1F 1F 1B 01 18 11 13 15 17 09 0B 0D 0F 18 1F 19 1F 
+29 d8 1F 1F 1A 00 18 10 12 14 16 08 0A 0C 0E 18 1F 19 1F 
+29 df 00 00 5b ab bb 2b 28 
+29 E0 00 07 0F 16 19 1E 20 20 48 5E 73 76 84 98 A0 A7 B7 BD BB C9 D7 6A 67 69 6C 6E 6E 72 70 33 35 01                 
+29 E1 00 07 0F 16 19 1E 20 20 48 5E 73 76 84 98 A0 A7 B7 BD BB C9 D7 6A 67 69 6C 6E 6E 72 70 33 35 d6 33 
+29 e7 20 03 e0 01 20 03 e0 01 fe 0f 00 08 CC 03                   
+29 e8 a9 05 00 00 00 00 01 01 22 30 0D 00 CF 20 00 FF 40 00 00 00 00 00 
+29 e9 00 2B 02 00 02 03 00 b2 10 0e 60 14 05 81 01 06 05 00 80 07 08 07 
+FF 32
+05 11 00
+FF C8
+05 29 00
+FF C8
+FF 82
+</DSIInitSequence>
+<DSITermSequence>
+ 05 28
+ FF FF
+ 05 10
+ FF 78
+</DSITermSequence>
+<TLMMGPIODefaultHigh>0x47</TLMMGPIODefaultHigh>
+<Group id='Backlight Configuration'>
+ <BacklightType>1</BacklightType>
+ <BacklightPmicControlType>2</BacklightPmicControlType>
+ <DisplayResetInfo>0 20000 20000 20000 0</DisplayResetInfo>
+</Group>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PanelName>ST7701S HSD</PanelName>
+<PanelDescription>Cpt 480p Video Mode Panel (480x800 24bpp)</PanelDescription>
+<Group id="Active Timing">
+	<HorizontalActive units="Dot Clocks">480</HorizontalActive>
+	<HorizontalFrontPorch units="Dot Clocks">36</HorizontalFrontPorch>
+	<HorizontalBackPorch units="Dot Clocks">36</HorizontalBackPorch>
+	<HorizontalSyncPulse units="Dot Clocks">38</HorizontalSyncPulse>
+	<HorizontalSyncSkew units="Dot Clocks">0</HorizontalSyncSkew>
+	<HorizontalLeftBorder units="Dot Clocks">0</HorizontalLeftBorder>
+	<HorizontalRightBorder units="Dot Clocks">0</HorizontalRightBorder>
+	<VerticalActive units="Dot Clocks">800</VerticalActive>
+	<VerticalFrontPorch units="Lines">16</VerticalFrontPorch>
+	<VerticalBackPorch units="Lines">16</VerticalBackPorch>
+	<VerticalSyncPulse units="Lines">6</VerticalSyncPulse>
+	<VerticalSyncSkew units="Lines">0</VerticalSyncSkew>
+	<VerticalTopBorder units="Lines">0</VerticalTopBorder>
+	<VerticalBottomBorder units="Lines">0</VerticalBottomBorder>
+	<InvertDataPolarity>False</InvertDataPolarity>
+	<InvertVsyncPolairty>False</InvertVsyncPolairty>
+	<InvertHsyncPolarity>False</InvertHsyncPolarity>
+	<BorderColor>0x0</BorderColor>
+</Group>
+<Group id="Display Interface">
+	<InterfaceType units="QDI_DisplayConnectType">8</InterfaceType>
+	<InterfaceColorFormat units="QDI_PixelFormatType">3</InterfaceColorFormat>
+	<!-- <PanelOrientation units="MDP_RotateFlipType">2</PanelOrientation>-->
+</Group>
+<Group id="DSI Interface">
+	<DSIChannelId units="DSI_Channel_IDType">1</DSIChannelId>
+	<DSIVirtualId units="DSI_Display_VCType">0</DSIVirtualId>
+	<DSIColorFormat units="DSI_ColorFormatType">36</DSIColorFormat>
+	<DSITrafficMode units="DSI_TrafficModeType">2</DSITrafficMode>
+	<DSILanes units="integer">2</DSILanes>
+	<DSILowPowerModeInBLLPEOF units='Bool'>True</DSILowPowerModeInBLLPEOF>
+	<DSILowPowerModeInBLLP units='Bool'>True</DSILowPowerModeInBLLP>
+	<DSIRefreshRate units='integer Q16.16'>0x3C0000</DSIRefreshRate>
+	<DSIControllerMapping>
+		00
+	</DSIControllerMapping>
+</Group>
+<DSIInitSequence>
+	39 FF 77 01 00 00 13
+	15 EF 08
+	39 FF 77 01 00 00 10
+	39 C0 63 00
+	39 C1 11 0C
+	39 C2 01 05
+	15 CC 18
+	39 B0 00 0B 11 0C 11 06 00 08 08 1D 06 12 0F A0 27 18
+	39 B1 00 0B 11 0E 11 06 00 08 05 19 05 16 12 A3 21 18
+	39 FF 77 01 00 00 11
+	15 B0 5D
+	15 B1 32
+	15 B2 87
+	15 B3 80
+	15 B5 49
+	15 B7 85
+	15 B8 21
+	15 C1 78
+	15 C2 78
+	39 E0 00 28 02
+	39 E1 06 A0 08 A0 05 A0 07 A0 00 44 44
+	39 E2 00 00 00 00 00 00 00 00 00 00 00 00 00
+	39 E3 00 00 33 33
+	39 E4 44 44
+	39 E5 0A 2E 1A A0 0C 30 1A A0 0E 32 1A A0 10 34 1A A0
+	39 E6 00 00 33 33
+	39 E7 44 44
+	39 E8 09 2D 1A A0 0B 2F 1A A0 0D 31 1A A0 0F 33 1A A0
+	39 EB 00 01 E4 E4 44 00 40
+	39 EC 3C 00
+	39 ED AB 89 54 76 01 FF FF FF FF FF FF 10 67 45 98 BA
+	39 EF 08 08 08 45 3F 54
+	39 FF 77 01 00 00 00
+	39 FF 77 01 00 00 13
+	39 E8 00 0E
+	05 11 00
+	FF 78
+	39 E8 00 0C
+	FF 0A
+	39 E8 00 00
+	39 E6 16 7C
+	39 FF 77 01 00 00 00
+	05 29 00
+	FF 32
+</DSIInitSequence>
+<DSITermSequence>
+	05 28 00
+	FF 32
+	05 10 00
+	FF 78
+</DSITermSequence>
+<Group id='Backlight Configuration'>
+	<BacklightType units='MDP_Panel_BacklightType'>1</BacklightType>
+	<BacklightPmicControlType units='MDP_PmicBacklightControlType'>1</BacklightPmicControlType>
+	<DisplayResetInfo>0 10 1000 10000 0</DisplayResetInfo>
+</Group>

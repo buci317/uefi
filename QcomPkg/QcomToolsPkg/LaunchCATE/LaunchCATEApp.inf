@@ -1,0 +1,62 @@
+#/** @file LaunchCATEApp.inf
+# 
+#  LaunchCATEApp Application inf file.
+#  
+#  Copyright (c) 2019 Qualcomm Technologies, Inc. All rights reserved.
+#
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+#
+# when         who           what, where, why
+# ----------   ---           ----------------------------------------------------------
+# 06/20/2019   VG      Initial version
+#==============================================================================
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = LaunchCATE
+  FILE_GUID                      = 5c869a6d-04d8-4ec6-bbf7-54d17e95b6b7
+  MODULE_TYPE                    = UEFI_APPLICATION
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = LaunchCATEAppMain
+
+#
+# The following information is for reference only and not required by the build tools.
+#
+#  VALID_ARCHITECTURES           = ARM AARCH64
+#
+
+
+[Sources]
+  LaunchCATEApp.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  QcomPkg/QcomPkg.dec
+  ArmPkg/ArmPkg.dec
+
+[LibraryClasses]
+  UefiApplicationEntryPoint
+  UefiLib
+  TestInterfaceLib
+  QcomLib
+  MountFvLib
+  GuidedFvLib
+  UefiCfgLib
+  MemoryAllocationLib
+[Guids]
+   gCateFvGuid
+   gSocPlatTestsFvGuid
+[Ppis]
+
+[Protocols]
+
+[FeaturePcd]
+
+
+[Pcd]
+  

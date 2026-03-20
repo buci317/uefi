@@ -1,0 +1,104 @@
+#/** @file DDRTargetLib.inf
+#
+#  DDR Lib
+#  
+#  Copyright (c) 2014-2015 Qualcomm Technologies, Inc.  All Rights Reserved.
+#  Qualcomm Technologies Proprietary and Confidential.
+#
+#**/
+
+#==============================================================================
+#                              EDIT HISTORY
+#
+# when       who     what, where, why
+# --------   ---     ----------------------------------------------------------
+# 12/15/15   bh      Settings relocation
+# 08/17/15   sr      Initial Revision
+#
+#==============================================================================
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = DSFTargetLib_b
+  FILE_GUID                      = 5452BA01-44C3-4D2C-8A49-2E4D89CACC1B
+  MODULE_TYPE                    = SEC
+  VERSION_STRING                 = 1.0
+  LIBRARY_CLASS                  = DSFTargetLib
+
+[BuildOptions.AARCH64]
+  GCC:*_*_*_CC_FLAGS = -DDSF_LPDDR3 -DDDRCC_PLL_EXTENSION_0 -DFEATURE_BOOT_EXTERN_DDR_COMPLETED -DSHARED_IMEM_DDR_PARAM_BASE=0x0C125190 -DSHARED_IMEM_DDR_TRAINING_COOKIE=0x0C125018 -DBUILD_BOOT_CHAIN -DUSE_LOADER_UTIL -Wno-tautological-compare
+  
+[Sources.common]
+
+# DDRSS Sources  
+  ./boot/ddrss/src/common/ddrss.c  
+  ./boot/ddrss/src/common/ddrss_common.c  
+  ./boot/ddrss/src/common/ddrss_dcc.c  
+  ./boot/ddrss/src/common/ddrss_ecdt.c  
+  ./boot/ddrss/src/common/ddrss_phy_cc_init.c
+  ./boot/ddrss/src/lpddr3/ddrss_boot_training_init_lpddr3.c   
+  ./boot/ddrss/src/lpddr3/ddrss_boot_training_restore_lpddr3.c 
+  ./boot/ddrss/src/lpddr3/ddrss_boot_training_save_lpddr3.c  
+  ./boot/ddrss/src/lpddr3/ddrss_ca_vref_lpddr3.c  
+  ./boot/ddrss/src/lpddr3/ddrss_common_lpddr3.c
+  ./boot/ddrss/src/lpddr3/ddrss_rd_dqdqs_lpddr3.c
+  ./boot/ddrss/src/lpddr3/ddrss_wr_dqdqs_lpddr3.c  
+   
+  ./rpm/ddrss/src/ddrss_common_rpm.c  
+  ./rpm/ddrss/src/ddrss_freq_switch_rpm.c  
+  ./rpm/ddrss/src/ddrss_rpm.c  
+  ./boot/target/Divar/sdi/ddrss_init_sdi.c
+  
+# BIMC Sources
+  ./boot/ddrss/bimc/mc230/src/common/bimc_init.c 
+  ./boot/ddrss/bimc/mc230/src/lpddr3/bimc_lpddr3.c 
+  ./boot/ddrss/bimc/mc230/src/common/bimc_training.c 
+  ./rpm/ddrss/bimc/mc230/src/common/bimc_common_rpm.c 
+  ./rpm/ddrss/bimc/mc230/src/lpddr3/bimc_data_lpddr3_rpm.c 
+  ./rpm/ddrss/bimc/mc230/src/common/bimc_data_rpm.c 
+  ./rpm/ddrss/bimc/mc230/src/lpddr3/bimc_freq_switch_lpddr3_rpm.c 
+  ./rpm/ddrss/bimc/mc230/src/common/bimc_rpm.c 
+  
+# MCCC Sources
+  ./boot/ddrss/mccc/mccc10/src/mccc.c
+  ./rpm/ddrss/mccc/mccc10/src/mccc_rpm.c
+	
+# PHY Sources  
+  ./boot/ddrss/phy/phy35/src/ddr_phy_hal_cfg_cdc_cdcext.c
+  ./boot/ddrss/phy/phy35/src/ddr_phy_hal_cfg_dcc_training.c
+  ./boot/ddrss/phy/phy35/src/ddr_phy_hal_cfg_vref_training.c
+  ./rpm/ddrss/phy/phy35/src/ddr_phy_hal_cfg_init_rpm.c
+  ./rpm/ddrss/phy/phy35/src/ddr_phy_power_collapse_rpm.c
+
+#DSF Target Config 
+# DDR target sources
+
+  ./../../Settings/DSF/boot/lpddr3/switchboard_config_lpddr3.c
+  ./../../Settings/DSF/boot/lpddr3/ddr_phy_config_lpddr3.c
+    ./../../Settings/DSF/boot/lpddr3/bimc_config_lpddr3.c
+  ./../../Settings/DSF/boot/common/target_config.c
+  ./../../Settings/DSF/boot/common/mccc_config.c
+  ./../../Settings/DSF/boot/common/ddr_training_params.c
+  ./../../Settings/DSF/boot/common/bric_config.c
+  ./../../Settings/DSF/rpm/target_config_rpm.c
+  
+# SDI source
+  ./boot/target/Divar/sdi/ddrss_init_sdi.c
+  
+#ASM_SOURCES	
+  ./boot/ddrss/src/x64/ddrss_mem_rdwr_llvm.s
+  
+[Packages]
+  QcomPkg/SocPkg/DivarPkg/Library/DSFTargetLib/DSFTargetLibPkg_b.dec
+  MdePkg/MdePkg.dec
+  QcomPkg/QcomPkg.dec
+
+[LibraryClasses]
+  MuslLib
+  
+[FeaturePcd]
+
+[FixedPcd]
+
+[Guids]
+
